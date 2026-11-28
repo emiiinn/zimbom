@@ -1,0 +1,32 @@
+SEVGI DEFTERI — CICEK ARKA PLAN PARCALARI
+=========================================
+
+Iki klasor:
+
+  palet/   Sevgi Defteri renklerine oturtulmus (soft, dusuk doygunluk).
+           ARKA PLANDA BUNLARI KULLAN. Opaklik uygulamada ~%38 verilecek,
+           yani bu dosyalari TAM opak biraktim; sen de tam opak yerlestir,
+           soldurmayi ben Flutter'da yapacagim.
+
+  ham/     Sheet'ten kesilmis, ORIJINAL renk. Referans / yedek.
+
+Senin isaretledigin ikisi:
+  a-06  = poppy / hashas  -> palet/cicek-hashas.png   -> SOL UST
+  a-07  = mavi-pembe dal  -> palet/dal-mavi.png       -> SAG ALT
+
+YERLESIM
+--------
+- Tuval: dikey telefon, en-boy ~ 1080 x 2280 (9:19).
+- Kagit zemin rengi: #F4ECD8  (arka plani BU renk yap, PNG olarak verme;
+  sadece cicekleri seffaf PNG olarak tek katmanda ver).
+- Ust ~%9-50 bandi KARTLARLA KAPLI -> oraya parca koyma, gorunmez olur.
+- "Gunun Akisi" basligi sol-ustte, y~40-150 px. Cicegin KOYU GOBEGI
+  bu yaziyi ezmesin.
+- Ekrandan az tasir; kose disina en fazla parcanin ~%25'i cIksin.
+- Alt ~190 px nav bar var, orayi da cicek gecebilir (nav ustunü orter).
+
+TESLIM
+------
+Tek seffaf PNG, 1080x2280 (veya oranini koru), arka plan tamamen seffaf.
+Istersen sadece "sol-ust.png" + "sag-alt.png" olarak iki ayri parca da
+verebilirsin; ben birlestiririm.

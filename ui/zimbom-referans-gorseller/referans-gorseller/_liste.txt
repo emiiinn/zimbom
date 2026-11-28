@@ -1,0 +1,28 @@
+02-gunun-akisi-01-ana-ekran-gunun-akisi.png  ->  ANA EKRAN · GÜNÜN AKIŞI
+02-gunun-akisi-02-fotograf-tam-ekran-goruntuleyi-ci.png  ->  FOTOĞRAF · TAM EKRAN GÖRÜNTÜLEYİCİ
+02-gunun-akisi-03-gunun-sozu-bugun.png  ->  GÜNÜN SÖZÜ · BUGÜN
+02-gunun-akisi-04-gunun-sozu-gecmi-s.png  ->  GÜNÜN SÖZÜ · GEÇMİŞ
+02-gunun-akisi-05-sarki-ekle-di-yalog.png  ->  ŞARKI EKLE · DİYALOG
+02-gunun-akisi-06-ki-tap-kulubu-i-lerleme.png  ->  KİTAP KULÜBÜ · İLERLEME
+02-gunun-akisi-07-yeni-ki-tap-di-yalog.png  ->  YENİ KİTAP · DİYALOG
+02-gunun-akisi-08-okudugumuz-ki-taplar-gecmi-s.png  ->  OKUDUĞUMUZ KİTAPLAR · GEÇMİŞ
+02-gunun-akisi-09-hatira-defteri-li-ste.png  ->  HATIRA DEFTERİ · LİSTE
+02-gunun-akisi-10-hatira-ekle-di-yalog.png  ->  HATIRA EKLE · DİYALOG
+02-gunun-akisi-11-mani-festo-tam-ekran-gorsel.png  ->  MANİFESTO · TAM EKRAN GÖRSEL
+03-puanlar-12-kutular-puanlarimiz.png  ->  KUTULAR · PUANLARIMIZ
+03-puanlar-13-kutu-detayi-i-temlar-foto-ortalama.png  ->  KUTU DETAYI · İTEM'LAR (FOTO + ORTALAMA)
+03-puanlar-14-yeni-kutu-di-yalog.png  ->  YENİ KUTU · DİYALOG
+03-puanlar-15-yeni-i-tem-tari-h-opsi-yonel-foto.png  ->  YENİ İTEM · TARİH + OPSİYONEL FOTO
+03-puanlar-16-degerlendi-rme-foto-puan-yorum.png  ->  DEĞERLENDİRME · FOTO + PUAN + YORUM
+04-listelerimiz-17-li-steler-li-steleri-mi-z.png  ->  LİSTELER · LİSTELERİMİZ
+04-listelerimiz-18-li-ste-detayi-gelecek-ayraci.png  ->  LİSTE DETAYI · GELECEK AYRACI
+04-listelerimiz-19-li-ste-detayi-gecmi-s-ayraci.png  ->  LİSTE DETAYI · GEÇMİŞ AYRACI
+04-listelerimiz-20-oge-aksi-yonlari-uzun-bas.png  ->  ÖĞE AKSİYONLARI · UZUN BAS
+04-listelerimiz-21-yeni-li-ste-kapak-ad.png  ->  YENİ LİSTE · KAPAK + AD
+04-listelerimiz-22-yeni-oge-di-yalog.png  ->  YENİ ÖĞE · DİYALOG
+05-genel-23-splash-acilis-sen-hep-beni-mlesi-n.png  ->  SPLASH · AÇILIŞ · "SEN HEP BENİMLESİN"
+05-genel-24-kesi-n-tasarim-gunun-akisi-seci-li-acilis.png  ->  KESİN TASARIM · GÜNÜN AKIŞI SEÇİLİ (AÇILIŞ)
+05-genel-25-puanlar-seci-li-i-kon-i-ci-dolu-terracotta-olur.png  ->  PUANLAR SEÇİLİ — İKON İÇİ DOLU TERRACOTTA OLUR
+05-genel-26-bos-durum-sicak-davetk-r.png  ->  BOŞ DURUM · SICAK & DAVETKÂR
+05-genel-27-si-lme-onayi-yikici-eylem.png  ->  SİLME ONAYI · YIKICI EYLEM
+05-genel-28-yukleni-yor-snackbar.png  ->  YÜKLENİYOR + SNACKBAR

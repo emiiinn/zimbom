@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "349874130094",
+    "project_id": "zimbom-287fc",
+    "storage_bucket": "zimbom-287fc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:349874130094:android:2a3146b59375cb3944b13f",
+        "android_client_info": {
+          "package_name": "com.example.zimbom"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDGdliI8Mkq_v6aAKO7t_wyreOoOWLKxnE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

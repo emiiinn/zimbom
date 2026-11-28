@@ -1,0 +1,1662 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zimbom · Sevgi Defteri Tasarım Sistemi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&family=Special+Elite&family=Shadows+Into+Light&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DOKÜMAN CHROME (koyu, sıcak — spec'i taşıyan kabuk)
+   ============================================================ */
+*{box-sizing:border-box}
+:root{--bg0:#191207;--ink:#f0e6d2;--mut:#b3a48a;--line:rgba(255,255,255,.09);--terra:#d9744f;--gold:#e3c08a}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(1100px 700px at 80% -6%,rgba(217,116,79,.14),transparent 60%),
+  radial-gradient(900px 600px at 4% 10%,rgba(138,160,122,.10),transparent 55%),#160f08;
+  color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.topbar{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);background:rgba(22,15,8,.78);border-bottom:1px solid var(--line)}
+.topbar .row{max-width:1180px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:16px}
+.brandmark{font-family:'Caveat',cursive;font-weight:700;font-size:26px;letter-spacing:.2px;color:#fff;display:flex;align-items:center;gap:2px;line-height:1}
+.brandmark b{color:var(--terra)}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;flex:1}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;font-size:12.5px;color:var(--mut);border:1px solid var(--line);padding:6px 11px;border-radius:999px;transition:.2s}
+.chip:hover{color:var(--ink);border-color:var(--terra);background:rgba(217,116,79,.12)}
+.hero{padding:70px 0 26px;text-align:center;position:relative}
+.hero .kicker{font-family:'Special Elite',monospace;font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--terra)}
+.hero h1{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(64px,12vw,132px);line-height:.9;margin:6px 0 0;color:#fff}
+.hero h1 b{color:var(--terra)}
+.hero .lede{max-width:660px;margin:14px auto 0;color:var(--mut);font-size:16.5px;line-height:1.66}
+.hero .lede b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:22px;color:var(--mut);font-size:13px}
+.hero .meta span{display:inline-flex;align-items:center;gap:7px}
+.hero .dot{width:6px;height:6px;border-radius:50%;background:var(--terra)}
+.sec{padding:60px 0 24px;border-top:1px solid var(--line);position:relative;scroll-margin-top:70px}
+.secHead{max-width:1180px;margin:0 auto 30px;padding:0 22px}
+.secHead .idx{font-family:'Special Elite',monospace;font-size:12px;letter-spacing:.24em;color:var(--terra)}
+.secHead h2{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(34px,5vw,52px);margin:2px 0 0;color:#fff;line-height:1}
+.secHead p{max-width:720px;color:var(--mut);font-size:15px;line-height:1.6;margin:10px 0 0}
+.secHead p b{color:var(--ink)}
+.subhead{max-width:1180px;margin:34px auto 14px;padding:0 22px;font-family:'Special Elite',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.stage{display:flex;gap:30px;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding:6px 22px 8px}
+.unit{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:320px}
+.cap{font-family:'Special Elite',monospace;font-size:11px;color:var(--mut);letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.cap b{color:var(--ink);font-weight:400}
+.note{max-width:300px;font-size:12.5px;color:var(--mut);line-height:1.55;text-align:center}
+
+/* spec panels */
+.panel{max-width:1180px;margin:0 auto;padding:0 22px;display:grid;gap:18px}
+.card2{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.swatch{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.swatch .chip2{height:74px}
+.swatch .meta{padding:9px 11px;font-size:12px;background:rgba(0,0,0,.25)}
+.swatch .meta b{display:block;color:var(--ink);font-size:12.5px}
+.swatch .meta code{color:var(--mut);font-family:'Special Elite',monospace;font-size:11px}
+.typ{display:flex;flex-direction:column;gap:4px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.typ .role{font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.typ .spec{font-size:12px;color:var(--mut)}
+.codeblk{background:#0e0a05;border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow:auto;font-family:'Special Elite',monospace;font-size:12.5px;line-height:1.7;color:#e8dcc4;white-space:pre}
+.codeblk .k{color:#e3a06a}.codeblk .s{color:#c9b48c}.codeblk .c{color:#7c8f6b}
+footer{padding:56px 22px 90px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line);margin-top:36px}
+footer b{color:var(--ink)}
+
+/* ============================================================
+   TELEFON ÇERÇEVESİ
+   ============================================================ */
+.phone{width:300px;height:662px;border-radius:46px;background:linear-gradient(#0b0b0d,#000);padding:11px;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.75),0 0 0 2px rgba(255,255,255,.04) inset,0 2px 4px rgba(255,255,255,.10)}
+.phone.wide{width:300px}
+.screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;isolation:isolate}
+.scr{position:relative;width:100%;height:100%;overflow:hidden}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:80px;height:19px;border-radius:12px;background:#000;z-index:9;opacity:var(--island,1)}
+.sb{position:absolute;top:0;left:0;right:0;height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px;font-size:12.5px;font-weight:700;color:var(--sb,#5a4c3a);z-index:8;font-family:'Patrick Hand',cursive}
+.sb .i{display:flex;align-items:center;gap:6px}.sb svg{width:15px;height:15px;display:block}
+.hi{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:var(--hi,rgba(74,63,53,.28));z-index:9}
+.content{position:absolute;inset:0;padding:42px 14px 78px;overflow:hidden}
+.content.tab{padding-bottom:80px}
+.content.plain{padding:42px 0 0}
+
+/* ============================================================
+   SEVGİ DEFTERİ — TASARIM SİSTEMİ (uygulama içi)
+   ============================================================ */
+.sd{
+  --paper:#f4ecd8;--paper2:#efe6cf;--card:#fffdf5;--kraft:#ece0c6;--kbd:#e6d7b6;--line:#d8c39a;--line2:#c9b48c;
+  --ink:#4a3f35;--ink2:#7a6a55;--ink3:#9a8a70;
+  --terra:#c2533f;--terra-deep:#8a3325;--rose:#e08aa0;--blue:#7f97bd;--sage:#8aa07a;--green:#7c8f5b;
+  --tape:rgba(255,221,128,.6);--tapeln:rgba(150,110,40,.38);--err:#b23a2e;
+  --script:'Caveat',cursive;--hand:'Patrick Hand',cursive;--stamp:'Special Elite',monospace;
+}
+.sd .scr{background:var(--paper);color:var(--ink);font-family:var(--hand);
+  background-image:radial-gradient(rgba(120,90,50,.055) 1px,transparent 1.4px);background-size:15px 15px;--sb:#6a5b49;--hi:rgba(74,63,53,.3)}
+.sd .scr.dark{background:#141210;--sb:#e9dcc4;--hi:rgba(233,220,196,.5);background-image:none}
+.sd .paperbg{position:absolute;inset:0;background:var(--paper);background-image:radial-gradient(rgba(120,90,50,.055) 1px,transparent 1.4px);background-size:15px 15px}
+
+/* app bar (ana sekmeler): ikon + Caveat başlık + ekle */
+.sd .appbar{display:flex;align-items:center;gap:9px;padding:2px 4px 12px}
+.sd .appbar .ttl{font-family:var(--script);font-weight:700;font-size:30px;line-height:.9;color:var(--ink)}
+.sd .appbar .ic{color:var(--terra);display:flex}.sd .appbar .ic svg{width:22px;height:22px}
+.sd .appbar .add{margin-left:auto;width:34px;height:34px;border-radius:9px;background:var(--terra);color:#fff8ee;border:1.5px solid var(--terra-deep);
+  display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;box-shadow:2px 2px 0 rgba(138,51,37,.35)}
+.sd .appbar .add svg{width:18px;height:18px}
+
+/* detay app bar: geri + başlık */
+.sd .dbar{display:flex;align-items:center;gap:6px;padding:2px 4px 10px}
+.sd .dbar .back{width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.sd .dbar .back svg{width:20px;height:20px}
+.sd .dbar .dtl{font-family:var(--script);font-weight:700;font-size:26px;color:var(--ink);line-height:.9}
+.sd .dbar .r{margin-left:auto;color:var(--ink2);display:flex}.sd .dbar .r svg{width:20px;height:20px}
+
+/* overline etiket (daktilo) */
+.sd .lbl{font-family:var(--stamp);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
+.sd .lbl.k{color:var(--ink3)}
+
+/* KART & KAĞIT */
+.sd .card{background:var(--card);border:1px solid var(--kbd);border-radius:4px;padding:12px;box-shadow:0 8px 18px -10px rgba(74,63,53,.4)}
+.sd .r-1{transform:rotate(-1deg)}.sd .r1{transform:rotate(1deg)}.sd .r-2{transform:rotate(-1.8deg)}.sd .r2{transform:rotate(1.8deg)}
+.sd .taped{position:relative}
+.sd .taped::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%) rotate(-4deg);width:56px;height:16px;background:var(--tape);border:1px dashed var(--tapeln);z-index:4}
+.sd .taped.tl::before{left:20px;transform:rotate(-8deg)}
+.sd .taped.tr::before{left:auto;right:16px;transform:rotate(7deg)}
+
+/* POLAROID */
+.sd .polaroid{background:#fff;border:1px solid var(--kbd);border-radius:2px;padding:6px 6px 0;box-shadow:0 5px 12px -5px rgba(74,63,53,.45);position:relative}
+.sd .polaroid .pic{aspect-ratio:1;width:100%;border-radius:1px}
+.sd .polaroid .cap2{font-family:var(--script);font-weight:700;font-size:15px;color:var(--ink);text-align:center;padding:5px 2px 8px;line-height:1}
+
+/* BUTONLAR */
+.sd .btn{cursor:pointer;font-family:var(--hand);font-size:15px;line-height:1;padding:10px 18px;border-radius:7px;border:1.5px solid var(--ink);display:inline-flex;align-items:center;gap:7px}
+.sd .btn.p{background:var(--terra);color:#fff8ee;border-color:var(--terra-deep);box-shadow:2px 2px 0 rgba(138,51,37,.35)}
+.sd .btn.g{background:var(--card);color:var(--ink)}
+.sd .btn.sm{font-size:13px;padding:7px 13px}
+.sd .btn.blk{width:100%;justify-content:center}
+.sd .link{font-family:var(--hand);color:var(--terra);text-decoration:underline;text-underline-offset:2px;font-size:14px}
+.sd .txtbtn{font-family:var(--hand);color:var(--ink2);font-size:14px}
+.sd .txtbtn.del{color:var(--err)}
+.sd .fab{position:absolute;right:16px;bottom:80px;z-index:6;background:var(--terra);color:#fff8ee;border:1.5px solid var(--terra-deep);
+  border-radius:10px;padding:11px 16px;display:flex;align-items:center;gap:7px;font-family:var(--hand);font-size:15px;box-shadow:3px 3px 0 rgba(138,51,37,.4);transform:rotate(-1.5deg)}
+.sd .fab svg{width:18px;height:18px}
+
+/* ALANLAR */
+.sd .field{width:100%;border:1.5px solid var(--line2);background:var(--card);border-radius:6px;padding:9px 12px;font-family:var(--hand);font-size:15px;color:var(--ink)}
+.sd .field.ph{color:var(--ink3)}
+.sd .note{width:100%;min-height:74px;border:1.5px solid var(--line2);border-radius:6px;padding:9px 12px;font-family:var(--script);font-weight:600;font-size:17px;color:var(--ink);
+  background:linear-gradient(var(--card) 0 27px,var(--line) 27px 28px) 0 6px/100% 28px;background-color:var(--card)}
+.sd .note.ph{color:var(--ink3)}
+.sd .fieldlbl{font-family:var(--stamp);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px;display:block}
+
+/* DİYALOG */
+.sd .scrim{position:absolute;inset:0;background:rgba(40,30,20,.42);backdrop-filter:blur(2px);z-index:6}
+.sd .dialog{position:absolute;left:16px;right:16px;top:50%;transform:translateY(-50%) rotate(-.6deg);z-index:11;background:var(--card);
+  border:1px solid var(--kbd);border-radius:6px;padding:16px;box-shadow:0 20px 44px -16px rgba(0,0,0,.5)}
+.sd .dialog.tp{padding-top:20px}
+.sd .dialog .dtitle{font-family:var(--script);font-weight:700;font-size:23px;color:var(--ink);line-height:.95;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sd .dialog .dtitle .mini{font-family:var(--stamp);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.sd .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;align-items:center}
+.sd .actions.sb{justify-content:space-between}
+
+/* ALT NAVİGASYON — defter sekmeleri */
+.sd .nav3{position:absolute;left:0;right:0;bottom:0;height:66px;display:flex;align-items:center;justify-content:space-around;
+  padding:7px 8px 12px;background:var(--kraft);border-top:1px dashed var(--line2);z-index:7}
+.sd .nav3 .it{display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--hand);font-size:11px;color:var(--ink3)}
+.sd .nav3 .it svg{width:22px;height:22px}
+.sd .nav3 .it.on{color:var(--terra)}
+.sd .nav3 .it.on .tab{position:absolute;top:0;width:44px;height:3px;border-radius:2px;background:var(--terra)}
+.sd .nav3 .it{position:relative}
+
+/* ROZETLER */
+.sd .avg{display:inline-flex;align-items:center;gap:3px;background:var(--tape);border:1px solid var(--tapeln);color:var(--terra-deep);
+  font-family:var(--hand);font-size:12.5px;padding:1px 8px;border-radius:2px;transform:rotate(-2deg)}
+.sd .avg svg{width:12px;height:12px;color:var(--terra)}
+.sd .count{font-family:var(--stamp);font-size:10px;letter-spacing:.04em;color:var(--ink3)}
+.sd .chiptag{font-family:var(--hand);font-size:12px;color:var(--ink2);background:var(--paper2);border:1px solid var(--kbd);border-radius:999px;padding:2px 10px}
+
+/* KİŞİ SATIRI (puan) */
+.sd .pline{display:flex;align-items:flex-start;gap:8px;font-size:14px}
+.sd .pline .who{font-family:var(--stamp);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);width:36px;padding-top:3px;flex:none}
+.sd .pline .score{display:inline-flex;align-items:center;gap:2px;color:var(--terra);font-family:var(--hand);font-size:13.5px}
+.sd .pline .score svg{width:13px;height:13px}
+.sd .pline .rev{font-family:var(--script);font-weight:600;font-size:15px;color:var(--ink2);font-style:normal}
+
+/* YILDIZ SEÇİCİ (10) */
+.sd .stars{display:flex;flex-wrap:wrap;gap:2px}
+.sd .stars svg{width:26px;height:26px;color:var(--terra)}
+.sd .stars .off{color:var(--line2)}
+
+/* İLERLEME (kitap) */
+.sd .bar{height:8px;border-radius:4px;background:var(--kraft);border:1px solid var(--line2);overflow:hidden}
+.sd .bar i{display:block;height:100%;background:var(--terra)}
+
+/* SEGMENT — kitap ayracı sekmeleri */
+.sd .seg{display:flex;background:var(--kraft);border:1px solid var(--line2);border-radius:8px;padding:4px;gap:4px}
+.sd .seg .s{flex:1;text-align:center;font-family:var(--hand);font-size:13px;color:var(--ink2);padding:7px 4px;border-radius:6px}
+.sd .seg .s.on{background:var(--terra);color:#fff8ee;box-shadow:1px 1px 0 rgba(138,51,37,.4)}
+
+/* LİSTE SATIRI */
+.sd .row-item{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px dashed var(--line)}
+.sd .row-item .bul{color:var(--terra);display:flex}.sd .row-item .bul svg{width:16px;height:16px}
+.sd .row-item .txt{font-family:var(--hand);font-size:15.5px;color:var(--ink)}
+.sd .row-item.done .txt{color:var(--ink3);text-decoration:line-through}
+/* geçmiş = gidilmiş anı: soluk/çizili DEĞİL; dolu kalp + washi tarih, tam değerli */
+.sd .row-item.visited{align-items:center}
+.sd .row-item.visited .bul{color:var(--terra);font-size:16px}
+.sd .row-item.visited .txt{color:var(--ink);text-decoration:none;font-weight:400}
+.sd .row-item.visited .vdate{margin-left:auto;font-family:var(--stamp);font-size:9px;letter-spacing:.03em;color:var(--terra-deep);background:var(--tape);border:1px solid var(--tapeln);padding:1px 6px;border-radius:2px;transform:rotate(-2deg);white-space:nowrap}
+/* ---- navbar seçenekleri ---- */
+.navframe{width:300px;height:120px;border-radius:26px;background:#f4ecd8;background-image:radial-gradient(rgba(120,90,50,.055) 1px,transparent 1.4px);background-size:15px 15px;border:1px solid #e6d7b6;position:relative;overflow:hidden;box-shadow:0 16px 40px -26px #000}
+.navframe .hint{position:absolute;top:14px;left:16px;right:16px;bottom:76px;display:flex;flex-direction:column;gap:8px}
+.navframe .hint i{flex:1;background:#fffdf5;border:1px solid #e6d7b6;border-radius:6px;display:block;opacity:.7}
+.sd .nvbar{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:space-around;font-family:var(--hand);font-size:11px}
+.sd .nvbar .it{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink3);position:relative}
+.sd .nvbar .it i{display:flex;position:relative}.sd .nvbar .it i svg{width:22px;height:22px}
+.sd .nvbar .it.on{color:var(--terra)}
+/* SEÇİLEN NAVBAR — sade: aktif yalnızca terracotta, ek gösterge yok */
+.sd .nv-final{background:var(--kraft);border-top:1px dashed var(--line2);padding-bottom:10px}
+.sd .nv1{background:var(--kraft);border-top:1px dashed var(--line2);padding-bottom:10px}
+.sd .nv1 .it.on .tab{position:absolute;top:-5px;width:38px;height:3px;border-radius:2px;background:var(--terra)}
+.sd .nv2{background:transparent;bottom:12px;height:auto;padding:0 14px}
+.sd .nv2 .pill{display:flex;justify-content:space-around;width:100%;background:var(--card);border:1px solid var(--kbd);border-radius:20px;box-shadow:0 10px 22px -10px rgba(74,63,53,.55);padding:9px 6px}
+.sd .nv2 .it.on{color:#fff8ee}
+.sd .nv2 .it.on::before{content:"";position:absolute;inset:-7px -14px;background:var(--terra);border-radius:15px;z-index:0}
+.sd .nv2 .it.on i,.sd .nv2 .it.on .lbl{position:relative;z-index:1}
+.sd .nv3b{background:var(--kraft);border-top:1px dashed var(--line2);padding-bottom:10px}
+.sd .nv3b .it.on i::before{content:"";position:absolute;inset:-8px;border:1.5px dashed var(--terra);border-radius:50%}
+.sd .nv4{background:var(--kraft);border-top:1px dashed var(--line2);padding-bottom:10px}
+.sd .nv4 .it:not(.on) .lbl{display:none}
+.sd .nv4 .it.on{flex-direction:row;gap:6px;background:var(--terra);color:#fff8ee;padding:8px 14px;border-radius:16px}
+.sd .nv5{background:var(--kraft);border-top:1px dashed var(--line2);padding-bottom:10px;align-items:flex-end}
+.sd .nv5 .it{padding-bottom:7px}
+.sd .nv5 .it.on{background:var(--card);border:1px solid var(--kbd);border-bottom:none;border-radius:9px 9px 0 0;padding:7px 12px 7px;color:var(--terra);box-shadow:0 -5px 12px -7px rgba(74,63,53,.5)}
+.sd .nv6{background:var(--paper);border-top:1px solid var(--kbd);padding-bottom:10px}
+.sd .nv6 .it.on::after{content:"";position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:38px;height:6px;background:no-repeat center/contain url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 8%22><path d=%22M2 5 Q10 1 20 5 T38 4%22 stroke=%22%23C2533F%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/></svg>')}
+
+/* BOŞ DURUM */
+.sd .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;height:100%;padding:0 30px}
+.sd .empty .ic{color:var(--line2)}.sd .empty .ic svg{width:52px;height:52px}
+.sd .empty .t{font-family:var(--script);font-weight:600;font-size:20px;color:var(--ink2);line-height:1.1}
+.sd .empty .s{font-family:var(--hand);font-size:13px;color:var(--ink3)}
+
+/* SNACKBAR — yırtık kağıt tost */
+.sd .snack{position:absolute;left:20px;right:20px;bottom:80px;z-index:12;background:var(--ink);color:var(--paper);
+  font-family:var(--hand);font-size:14px;padding:11px 15px;border-radius:5px;transform:rotate(-.8deg);box-shadow:0 10px 22px -10px rgba(0,0,0,.6);display:flex;align-items:center;gap:9px}
+.sd .snack svg{width:17px;height:17px;color:var(--tape)}
+
+/* DAMGA (tarih mührü) */
+.sd .stamp{width:58px;height:58px;border:1.5px dashed var(--terra);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--stamp);color:var(--terra);transform:rotate(-11deg);line-height:1.1;text-align:center}
+.sd .stamp .d{font-size:17px}.sd .stamp .m{font-size:8px;letter-spacing:.1em}
+
+/* KASET (müzik kapağı) */
+.sd .cass{width:50px;height:50px;border-radius:4px;background:#4a3f35;position:relative;flex:none;box-shadow:0 3px 8px -3px rgba(0,0,0,.5)}
+.sd .cass::before{content:"";position:absolute;left:8px;right:8px;top:15px;height:18px;background:#d8b98a;border-radius:2px}
+.sd .cass::after{content:"● ●";position:absolute;left:0;right:0;top:19px;text-align:center;color:#4a3f35;font-size:9px;letter-spacing:14px;padding-left:12px}
+
+/* fotoğraf yer tutucu gradyanları */
+.sd .ph{position:relative;overflow:hidden}
+.sd .ph .nb{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-family:var(--script);font-weight:700;font-size:15px;color:var(--ink)}
+.sd .g-emin{background:linear-gradient(150deg,#b6c9e0,#7f97bd)}
+.sd .g-esma{background:linear-gradient(150deg,#f0c0cc,#e08aa0)}
+.sd .g-terra{background:linear-gradient(150deg,#e7c0ad,#c2533f)}
+.sd .g-sage{background:linear-gradient(150deg,#bcd0a8,#8aa07a)}
+.sd .g-blue{background:linear-gradient(150deg,#b6c9e0,#7f97bd)}
+.sd .g-rose{background:linear-gradient(150deg,#f0c0cc,#d98a9e)}
+.sd .g-gold{background:linear-gradient(150deg,#f0dcae,#d8b56a)}
+
+@media(max-width:680px){.phone{transform:scale(.9)}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="row">
+  <div class="brandmark">zimbom<b>.</b></div>
+  <div class="chips">
+    <a class="chip" href="#renk">Renkler</a>
+    <a class="chip" href="#tipografi">Tipografi</a>
+    <a class="chip" href="#bilesen">Bileşenler</a>
+    <a class="chip" href="#motif">Motifler</a>
+    <a class="chip" href="#akis">Günün Akışı</a>
+    <a class="chip" href="#puanlar">Puanlar</a>
+    <a class="chip" href="#listeler">Listelerimiz</a>
+    <a class="chip" href="#genel">Genel</a>
+    <a class="chip" href="#flutter">Flutter</a>
+    <a class="chip" href="#claudecode">Claude Code</a>
+  </div>
+</div></div>
+
+<header class="hero wrap">
+  <div class="kicker">Tasarım Sistemi · UI Kılavuzu</div>
+  <h1>Sevgi Defteri<b>.</b></h1>
+  <p class="lede"><b>zimbom</b> için baştan sona bir arayüz dili — <b>esma &amp; emin</b>'in bantlı polaroidlerle, el yazısıyla ve kağıt dokusuyla örülü ortak defteri. Her ekran, her diyalog, her buton; renginden yazı tipine kadar tanımlı. Aşağıda önce sistemi, sonra tüm ekranları göreceksin.</p>
+  <div class="meta">
+    <span><i class="dot"></i>Renk · Tipografi · Bileşen · Motif</span>
+    <span><i class="dot"></i>Tüm ekranlar &amp; diyaloglar</span>
+    <span><i class="dot"></i>Flutter'a aktarım</span>
+    <span><i class="dot"></i>Claude Code teslim paketi</span>
+  </div>
+</header>
+
+<section class="sec" id="renk">
+  <div class="secHead">
+    <div class="idx">01 · TASARIM SİSTEMİ</div>
+    <h2>Renkler</h2>
+    <p>Palet, eski bir anı defterinden çıkmış gibi: krem kağıt, kraft kahve, mürekkep ve tek güçlü aksan olarak <b>terracotta</b>. Gül &amp; mavi, esma ile emin'i ayırır. Renkler yumuşak ve düşük doygunluktadır; göz yormaz, sıcaktır.</p>
+  </div>
+  <div class="panel">
+    <div class="subhead" style="margin-top:6px">Zemin &amp; Kağıt</div>
+    <div class="grid-sw">
+      <div class="swatch"><div class="chip2" style="background:#F4ECD8"></div><div class="meta"><b>Kağıt zemini</b><code>#F4ECD8</code></div></div>
+      <div class="swatch"><div class="chip2" style="background:#FFFDF5"></div><div class="meta"><b>Kart / polaroid</b><code>#FFFDF5</code></div></div>
+      <div class="swatch"><div class="chip2" style="background:#ECE0C6"></div><div class="meta"><b>Kraft (nav/segment)</b><code>#ECE0C6</code></div></div>
+      <div class="swatch"><div class="chip2" style="background:#E6D7B6"></div><div class="meta"><b>Kenar / kraft kenar</b><code>#E6D7B6</code></div></div>
+      <div class="swatch"><div class="chip2" style="background:#D8C39A"></div><div class="meta"><b>Çizgi (divider)</b><code>#D8C39A</code></div></div>
+    </div>
+    <div class="subhead">Mürekkep (metin)</div>
+    <div class="grid-sw">
+      <div class="swatch"><div class="chip2" style="background:#4A3F35"></div><div class="meta"><b>Mürekkep — ana metin</b><code>#4A3F35</code></div></div>
+      <div class="swatch"><div class="chip2" style="background:#7A6A55"></div><div class="meta"><b>Mürekkep-2 — ikincil</b><code>#7A6A55</code></div></div>
+      <div class="swatch"><div class="chip2" style="background:#9A8A70"></div><div class="meta"><b>Mürekkep-3 — soluk / etiket</b><code>#9A8A70</code></div></div>
+    </div>
+    <div class="subhead">Aksanlar</div>
+    <div class="grid-sw">
+      <div class="swatch"><div class="chip2" style="background:#C2533F"></div><div class="meta"><b>Terracotta — ana aksan</b><code>#C2533F</code></div></div>
+      <div class="swatch"><div class="chip2" style="background:#8A3325"></div><div class="meta"><b>Terracotta koyu — kenar/gölge</b><code>#8A3325</code></div></div>
+      <div class="swatch"><div class="chip2" style="background:#E08AA0"></div><div class="meta"><b>Gül — esma</b><code>#E08AA0</code></div></div>
+      <div class="swatch"><div class="chip2" style="background:#7F97BD"></div><div class="meta"><b>Mavi — emin</b><code>#7F97BD</code></div></div>
+      <div class="swatch"><div class="chip2" style="background:#8AA07A"></div><div class="meta"><b>Adaçayı — ikincil doğa</b><code>#8AA07A</code></div></div>
+      <div class="swatch"><div class="chip2" style="background:#7C8F5B"></div><div class="meta"><b>Yeşil — "tamam / yapıldı"</b><code>#7C8F5B</code></div></div>
+      <div class="swatch"><div class="chip2" style="background:#FFDD80"></div><div class="meta"><b>Bant sarısı — washi</b><code>#FFDD80 · %60 alfa</code></div></div>
+      <div class="swatch"><div class="chip2" style="background:#B23A2E"></div><div class="meta"><b>Hata / sil</b><code>#B23A2E</code></div></div>
+    </div>
+    <div class="card2" style="margin-top:18px">
+      <div style="font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Kullanım kuralları</div>
+      <div style="color:var(--mut);font-size:14px;line-height:1.7">
+        Terracotta sadece <b style="color:var(--ink)">eylem</b> içindir: birincil butonlar, aktif sekme, bağlantılar, yıldızlar, ekle (+). Bir ekranda en fazla bir-iki güçlü terracotta odak olsun. •
+        Gül &amp; mavi <b style="color:var(--ink)">kimlik</b> içindir (esma/emin); metin rengi olarak değil, etiket/dolgu olarak. •
+        Metinlerde saf siyah <b style="color:var(--ink)">yok</b> — her zaman mürekkep kahvesi (#4A3F35). •
+        Zemin daima kağıt dokulu; kartlar bir tık daha beyaz (#FFFDF5) ve hafif eğik durur.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tipografi">
+  <div class="secHead">
+    <div class="idx">02 · TASARIM SİSTEMİ</div>
+    <h2>Tipografi</h2>
+    <p>Üç el/daktilo yazısı bir arada: başlıklar ve notlar el yazısıyla samimi, gövde okunaklı, küçük etiketler ise daktilo damgası gibi. Bu üçlü, "defter" hissinin bel kemiğidir.</p>
+  </div>
+  <div class="panel">
+    <div class="card2">
+      <div style="font-family:'Caveat',cursive;font-weight:700;font-size:52px;color:#fff;line-height:1">Caveat — el yazısı</div>
+      <div class="typ"><div class="role">Caveat · Başlıklar &amp; notlar</div><div style="font-family:'Caveat';font-weight:700;font-size:30px;color:var(--ink);background:#fffdf5;border-radius:6px;padding:6px 12px;display:inline-block;margin:4px 0">puanlarımız · listelerimiz · Günün Akışı</div><div class="spec">Ekran başlığı 30px/700 · Kart &amp; diyalog başlığı 19–23px/700 · Not (el yazısı) 17px/600</div></div>
+      <div class="typ"><div class="role">Patrick Hand · Gövde &amp; UI</div><div style="font-family:'Patrick Hand',cursive;font-size:18px;color:var(--ink);background:#fffdf5;border-radius:6px;padding:8px 12px;display:inline-block;margin:4px 0">Butonlar, liste satırları, ipuçları ve gövde metni burada yaşar.</div><div class="spec">Gövde/UI 15px · Buton 15px · Liste satırı 15.5px · İpucu 13px</div></div>
+      <div class="typ" style="border-bottom:none"><div class="role">Special Elite · Etiket &amp; damga</div><div style="font-family:'Special Elite',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:#fffdf5;border-radius:6px;padding:8px 12px;display:inline-block;margin:4px 0">GÜNE BİR SÖZ · KİTAP KULÜBÜMÜZ · 12 KAYIT</div><div class="spec">Overline/etiket 8.5px · ALL CAPS · harf aralığı .10em · sayı &amp; tarih damgaları</div></div>
+    </div>
+    <div class="card2">
+      <div style="font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px">Tip ölçeği (rol → font / boyut / ağırlık / renk)</div>
+      <div style="color:var(--ink);font-size:13.5px;line-height:2;font-family:'Inter'">
+        <div style="display:grid;grid-template-columns:1.3fr 1fr .6fr .8fr;gap:6px;color:var(--mut);border-bottom:1px dashed var(--line);padding-bottom:6px;font-family:'Special Elite';font-size:11px;letter-spacing:.08em;text-transform:uppercase"><span>Rol</span><span>Font</span><span>Boyut</span><span>Renk</span></div>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr .6fr .8fr;gap:6px;color:var(--ink)"><span>Ekran başlığı</span><span>Caveat 700</span><span>30</span><span>#4A3F35</span></div>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr .6fr .8fr;gap:6px;color:var(--ink)"><span>Detay app-bar başlığı</span><span>Caveat 700</span><span>26</span><span>#4A3F35</span></div>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr .6fr .8fr;gap:6px;color:var(--ink)"><span>Diyalog başlığı</span><span>Caveat 700</span><span>23</span><span>#4A3F35</span></div>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr .6fr .8fr;gap:6px;color:var(--ink)"><span>Kart başlığı</span><span>Caveat 700</span><span>19–21</span><span>#4A3F35</span></div>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr .6fr .8fr;gap:6px;color:var(--ink)"><span>Not / söz (el yazısı)</span><span>Caveat 600</span><span>17</span><span>#4A3F35</span></div>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr .6fr .8fr;gap:6px;color:var(--ink)"><span>Gövde / buton</span><span>Patrick Hand</span><span>15</span><span>#4A3F35</span></div>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr .6fr .8fr;gap:6px;color:var(--ink)"><span>İkincil / ipucu</span><span>Patrick Hand</span><span>13</span><span>#7A6A55</span></div>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr .6fr .8fr;gap:6px;color:var(--ink)"><span>Overline / etiket</span><span>Special Elite</span><span>8.5</span><span>#9A8A70</span></div>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr .6fr .8fr;gap:6px;color:var(--ink)"><span>Sayı / tarih damgası</span><span>Special Elite</span><span>10–17</span><span>#C2533F</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bilesen">
+<style>
+#bilesen .board,#motif .board{background:#f4ecd8;background-image:radial-gradient(rgba(120,90,50,.055) 1px,transparent 1.4px);background-size:15px 15px;border-radius:16px;padding:26px;border:1px solid rgba(0,0,0,.14);box-shadow:0 24px 60px -34px #000}
+#bilesen .gal,#motif .gal{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+#bilesen .demo,#motif .demo{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+#bilesen .rl,#motif .rl{font-family:'Special Elite',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#9a8a70}
+.sd .stars span{font-size:25px;line-height:1;color:var(--terra)}.sd .stars span.off{color:var(--line2)}
+.sd .fab.st{position:static;transform:rotate(-1.5deg)}
+.boardwrap{max-width:1180px;margin:0 auto;padding:0 22px;display:grid;gap:20px}
+</style>
+  <div class="secHead">
+    <div class="idx">03 · TASARIM SİSTEMİ</div>
+    <h2>Bileşenler</h2>
+    <p>Tüm arayüz bu parçalardan kurulur. Hepsi kağıt zeminde, hafif eğik, elle yapıştırılmış hissi verir. Butonların altında ince bir "ofset" gölge vardır; kenarlar mürekkeple çizilmiş gibidir.</p>
+  </div>
+  <div class="boardwrap sd">
+    <div class="board">
+      <div class="gal">
+        <div class="demo"><span class="rl">Birincil buton</span><button class="btn p">kaydet</button></div>
+        <div class="demo"><span class="rl">İkincil (ghost)</span><button class="btn g">vazgeç</button></div>
+        <div class="demo"><span class="rl">Küçük</span><button class="btn g sm">geçmiş</button></div>
+        <div class="demo"><span class="rl">Metin buton</span><span class="txtbtn">vazgeç</span></div>
+        <div class="demo"><span class="rl">Yıkıcı</span><span class="txtbtn del">🗑 sil</span></div>
+        <div class="demo"><span class="rl">Bağlantı</span><span class="link">manifesto 101</span></div>
+        <div class="demo"><span class="rl">FAB (ekle)</span><div class="fab st"><span style="font-size:18px">＋</span> item ekle</div></div>
+        <div class="demo"><span class="rl">Ekle (+) düğmesi</span><div class="appbar" style="padding:0"><div class="add"><span style="font-size:20px">＋</span></div></div></div>
+      </div>
+    </div>
+    <div class="board">
+      <div class="gal">
+        <div class="demo" style="width:230px"><span class="rl">Metin alanı</span><span class="fieldlbl">liste adı</span><div class="field ph">Yeni listemizin adı…</div></div>
+        <div class="demo" style="width:230px"><span class="rl">Çok satırlı not (çizgili)</span><div class="note ph">güne bir söz bırak…</div></div>
+        <div class="demo"><span class="rl">Tarih seçici</span><button class="btn g"><span>📅</span> gidilme tarihi</button></div>
+        <div class="demo"><span class="rl">Fotoğraf ekle</span><button class="btn g"><span>📷</span> fotoğraf ekle</button></div>
+      </div>
+    </div>
+    <div class="board">
+      <div class="gal" style="align-items:center">
+        <div class="demo"><span class="rl">Ortalama rozeti</span><span class="avg"><span style="color:var(--terra)">★</span> 8.5/10</span></div>
+        <div class="demo"><span class="rl">Sayı etiketi</span><span class="count">12 KAYIT</span></div>
+        <div class="demo"><span class="rl">Çip</span><span class="chiptag">14 öğe · 3 tamam</span></div>
+        <div class="demo"><span class="rl">Avatar çifti</span><div style="display:flex"><i style="width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#f0c0cc,#e08aa0);display:block"></i><i style="width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#b6c9e0,#7f97bd);display:block;margin-left:-9px"></i></div></div>
+        <div class="demo" style="width:200px"><span class="rl">İlerleme (kitap)</span><div class="bar" style="width:100%"><i style="width:52%"></i></div></div>
+        <div class="demo"><span class="rl">Kişi satırı (puan)</span><div style="width:210px"><div class="pline"><span class="who">esma</span><span class="score"><span>★</span>9</span><span class="rev">bayıldım 🤍</span></div><div class="pline" style="margin-top:6px"><span class="who">emin</span><span class="score"><span>★</span>8</span><span class="rev">fena değildi</span></div></div></div>
+      </div>
+    </div>
+    <div class="board">
+      <div class="gal" style="align-items:flex-start">
+        <div class="demo"><span class="rl">Yıldız seçici (10)</span><div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span class="off">★</span><span class="off">★</span></div></div>
+        <div class="demo" style="width:240px"><span class="rl">Segment (gelecek/geçmiş)</span><div class="seg" style="width:100%"><div class="s on">gelecek (4)</div><div class="s">geçmiş (2)</div></div></div>
+        <div class="demo" style="width:240px"><span class="rl">Liste satırı</span><div style="width:100%"><div class="row-item"><span class="bul">♡</span><span class="txt">Kapadokya</span></div><div class="row-item visited"><span class="bul">♥</span><span class="txt">Alaçatı</span><span class="vdate">3 HAZ</span></div></div></div>
+      </div>
+      <div class="gal" style="margin-top:22px;align-items:flex-start">
+        <div class="demo"><span class="rl">Tarih damgası</span><div class="stamp"><span class="d">20</span><span class="m">AĞU</span></div></div>
+        <div class="demo"><span class="rl">Kaset (müzik)</span><div class="cass"></div></div>
+        <div class="demo" style="width:250px"><span class="rl">Snackbar</span><div style="position:relative;height:52px;width:100%"><div class="snack" style="position:static;transform:rotate(-.8deg)"><span>✓</span> Fotoğraf eklendi</div></div></div>
+        <div class="demo" style="width:200px"><span class="rl">Boş durum</span><div style="width:100%;text-align:center"><div style="font-family:var(--script);font-weight:600;font-size:20px;color:var(--ink2);line-height:1.1">henüz listemiz yok</div><div style="font-family:var(--hand);font-size:13px;color:var(--ink3)">birlikte bir tane oluşturalım</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="motif">
+  <div class="secHead">
+    <div class="idx">04 · TASARIM SİSTEMİ</div>
+    <h2>Motifler &amp; Dokular</h2>
+    <p>Sistemi "defter" yapan küçük dokunuşlar. Hepsi hafif, tekrar eden ve el işi hissiyle; abartısız kullanılır (bir kartta bir bant yeter).</p>
+  </div>
+  <div class="boardwrap sd">
+    <div class="board">
+      <div class="gal">
+        <div class="demo"><span class="rl">Kağıt dokusu</span><div style="width:150px;height:96px;border-radius:6px;background:#f4ecd8;background-image:radial-gradient(rgba(120,90,50,.09) 1px,transparent 1.4px);background-size:15px 15px;border:1px solid #e6d7b6"></div><div class="note" style="min-height:0;border:none;background:none;padding:0;font-size:13px;color:#7a6a55">nokta grid · 15px · %5–6 opaklık</div></div>
+        <div class="demo"><span class="rl">Washi bant</span><div style="width:150px;height:96px;border-radius:6px;background:#fffdf5;border:1px solid #e6d7b6;position:relative"><div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%) rotate(-5deg);width:64px;height:18px;background:rgba(255,221,128,.6);border:1px dashed rgba(150,110,40,.4)"></div></div><div style="font-size:13px;color:#7a6a55;font-family:var(--hand)">eğik · yarı saydam · kesik kenar</div></div>
+        <div class="demo"><span class="rl">Polaroid</span><div class="polaroid" style="width:110px"><div class="pic g-rose"></div><div class="cap2">bizim kare</div></div></div>
+        <div class="demo"><span class="rl">Çizgili not</span><div class="note" style="width:150px;font-family:var(--script);font-weight:600;font-size:16px;color:#4a3f35">seni seviyorum</div></div>
+        <div class="demo"><span class="rl">Kesikli ayraç</span><div style="width:150px"><div style="height:1px;border-top:1px dashed #c9b48c"></div><div style="font-size:13px;color:#7a6a55;font-family:var(--hand);margin-top:8px">1px dashed · #C9B48C</div></div></div>
+        <div class="demo"><span class="rl">Eğim (kağıt hissi)</span><div style="display:flex;gap:8px"><div class="card r-1" style="width:52px;height:60px"></div><div class="card r1" style="width:52px;height:60px"></div></div><div style="font-size:13px;color:#7a6a55;font-family:var(--hand)">±0.6°–1.8° rastgele</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="akis">
+  <div class="secHead">
+    <div class="idx">05 · EKRANLAR</div>
+    <h2>Günün Akışı</h2>
+    <p>Ana sayfa: günün ortak panosu. En üstte <b>bugünün fotoğrafları</b> (iki polaroid), altında <b>günün sözü</b> ve <b>şarkısı</b>, sonra <b>kitap kulübü</b> ile <b>hatıra defteri</b>, en altta ikinizin <b>manifestosu</b>. Kağıt zemin, bantlı kartlar, el yazısı.</p>
+  </div>
+
+  <div class="subhead">Ana ekran &amp; fotoğraf</div>
+  <div class="stage sd">
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb data-tab="home">
+        <div class="content tab">
+          <div class="appbar"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.6S3.6 15.3 3.6 9.3c0-2.6 2-4.4 4.4-4.4 1.7 0 3 .9 4 2.3 1-1.4 2.3-2.3 4-2.3 2.4 0 4.4 1.8 4.4 4.4 0 6-8.4 11.3-8.4 11.3z"/></svg></span><span class="ttl">Günün Akışı</span><span class="count" style="margin-left:auto">ÇAR · 20 AĞU</span></div>
+          <div class="card taped" style="margin-bottom:10px;padding-top:12px">
+            <div class="lbl" style="text-align:center">Güne fotoğraf bırak</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div class="polaroid r-1"><div class="pic g-emin" style="height:76px"></div><div class="cap2">emin</div></div>
+              <div class="polaroid r1"><div class="pic g-esma" style="height:76px"></div><div class="cap2">esma</div></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+            <div class="card r-1"><div class="lbl">güne bir söz</div><div style="font-family:var(--script);font-weight:600;font-size:15px;line-height:1.25;color:var(--ink)"><b style="color:var(--terra)">emin</b> iple çektim<br><b style="color:var(--terra)">esma</b> sürprizim var 🤍</div></div>
+            <div class="card r1"><div class="lbl">bugünün şarkısı</div><div style="display:flex;gap:8px;align-items:center"><div class="cass"></div><div style="min-width:0"><div style="font-family:var(--stamp);font-size:7.5px;color:var(--ink3)">EMİN ÇALDI</div><div style="font-family:var(--script);font-weight:700;font-size:15px;line-height:1;color:var(--ink)">Let It Happen</div><div style="font-size:11px;color:var(--ink2)">Tame Impala</div></div></div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="card r1"><div class="lbl">kitap kulübümüz</div><div style="font-family:var(--script);font-weight:700;font-size:17px;color:var(--ink);line-height:1">Körlük</div><div class="bar" style="margin:7px 0 6px"><i style="width:52%"></i></div><div style="display:flex;justify-content:space-between;font-family:var(--stamp);font-size:9px;color:var(--ink2)"><span>EMİN 142</span><span>ESMA 168</span></div></div>
+            <div class="card r-1" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px"><span style="color:var(--terra);display:flex"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 016 4h5v15H6a2 2 0 00-2 1.2z"/><path d="M20 5.5A2 2 0 0018 4h-5v15h5a2 2 0 012 1.2z"/></svg></span><div style="font-family:var(--script);font-weight:700;font-size:16px;color:var(--ink);line-height:1">hatıra defterimiz</div><div style="font-size:11px;color:var(--ink3)">açmak için dokun</div></div>
+          </div>
+          <div style="text-align:center;padding:15px 0 2px"><div style="font-size:12.5px;color:var(--ink2)">emin esma'yı seviyo</div><div class="link" style="font-weight:600">manifesto 101</div></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Ana ekran</b> · Günün Akışı</div>
+    </div>
+
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr dark" data-sb data-hi>
+        <div style="position:absolute;inset:0;background:#141210"></div>
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,.55)"></div>
+        <div style="position:absolute;top:46px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(0,0,0,.5);color:#fff;font-family:var(--script);font-weight:700;font-size:16px;padding:1px 16px;border-radius:12px">emin</div>
+        <div style="position:absolute;top:42px;right:14px;z-index:5;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px">✕</div>
+        <div class="g-emin" style="position:absolute;inset:78px 22px 130px;z-index:4;border-radius:6px;box-shadow:0 20px 50px -12px rgba(0,0,0,.7)"></div>
+        <div style="position:absolute;left:0;right:0;bottom:66px;z-index:5;display:flex;justify-content:center;gap:10px">
+          <button class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.55);font-size:13px;padding:8px 13px"><span>📷</span> başka fotoğraf</button>
+          <button class="btn p sm">tamam</button>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Fotoğraf</b> · tam ekran görüntüleyici</div>
+    </div>
+    <div class="unit"><div class="note">Fotoğraf açılınca arka plan bulanıklaşıp kararır (uygulamandaki mevcut blur korunur). Kendi tarafında "başka fotoğraf / tamam"; karşı tarafta sadece izleme. Boş tarafta senin esprili metnin kalır.</div></div>
+  </div>
+
+  <div class="subhead">Günün sözü — diyaloglar</div>
+  <div class="stage sd">
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog tp taped">
+          <div class="dtitle">Bugünün Sözü <span class="mini">↻ geçmiş</span></div>
+          <div class="lbl k" style="margin-bottom:6px">20 AĞUSTOS 2025, ÇARŞAMBA</div>
+          <div style="margin-bottom:6px"><span class="who" style="display:block;font-family:var(--stamp);font-size:9px;color:var(--ink3);text-transform:uppercase">emin</span><div style="font-family:var(--script);font-weight:600;font-size:17px;color:var(--ink);line-height:1.15">bugünü iple çektim</div></div>
+          <div style="margin-bottom:12px"><span class="who" style="display:block;font-family:var(--stamp);font-size:9px;color:var(--ink3);text-transform:uppercase">esma</span><div style="font-family:var(--script);font-weight:600;font-size:17px;color:var(--ink);line-height:1.15">akşama sürprizim var 🤍</div></div>
+          <div style="position:relative"><div class="note ph">güne bir söz bırak…</div><div style="position:absolute;right:7px;bottom:7px;width:30px;height:30px;border-radius:8px;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center">✉</div></div>
+          <div class="actions"><button class="btn g sm">kapat</button></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Günün Sözü</b> · bugün</div>
+    </div>
+
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog" style="transform:translateY(-50%) rotate(.6deg)">
+          <div class="dtitle"><span class="mini">← bugün</span> Geçmiş Sözler</div>
+          <div style="max-height:310px;overflow:hidden">
+            <div style="padding-bottom:11px;border-bottom:1px dashed var(--line)"><div class="lbl k" style="margin-bottom:3px">19 AĞUSTOS 2025</div><div style="font-family:var(--script);font-weight:600;font-size:16px;color:var(--ink);line-height:1.25"><b style="color:var(--terra)">emin</b> iyi ki varsın · <b style="color:var(--terra)">esma</b> günüm güzeldi 🌷</div></div>
+            <div style="padding:11px 0;border-bottom:1px dashed var(--line)"><div class="lbl k" style="margin-bottom:3px">18 AĞUSTOS 2025</div><div style="font-family:var(--script);font-weight:600;font-size:16px;color:var(--ink);line-height:1.25"><b style="color:var(--terra)">emin</b> kahvaltı harikaydı · <b style="color:var(--terra)">esma</b> seni özledim</div></div>
+            <div style="padding-top:11px"><div class="lbl k" style="margin-bottom:3px">17 AĞUSTOS 2025</div><div style="font-family:var(--script);font-weight:600;font-size:16px;color:var(--ink);line-height:1.25"><b style="color:var(--terra)">emin</b> bugün çok güldük · <b style="color:var(--terra)">esma</b> en güzel gün 🤍</div></div>
+          </div>
+          <div class="actions"><button class="btn g sm">kapat</button></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Günün Sözü</b> · geçmiş</div>
+    </div>
+
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog taped tr">
+          <div class="dtitle">Şarkı ekle</div>
+          <span class="fieldlbl">Spotify ya da YouTube linki</span>
+          <div class="field ph">bir şarkı yapıştır…</div>
+          <div class="actions"><button class="btn g sm">vazgeç</button><button class="btn p sm">ekle</button></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Şarkı ekle</b> · diyalog</div>
+    </div>
+  </div>
+  <div class="subhead">Kitap kulübü — diyaloglar</div>
+  <div class="stage sd">
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog taped">
+          <div class="dtitle">Körlük <span class="mini">📚 kitaplar</span></div>
+          <div class="lbl k" style="margin-bottom:8px">320 SAYFA · BAŞLAMA 3 HAZ 2025</div>
+          <div style="border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:6px 0;margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:3px 0"><span style="font-family:var(--stamp);font-size:9px;color:var(--ink3);text-transform:uppercase">esma</span><span style="font-family:var(--hand);font-size:15px;color:var(--ink)"><b style="color:var(--terra)">168.</b> sayfa</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:3px 0"><span style="font-family:var(--stamp);font-size:9px;color:var(--ink3);text-transform:uppercase">emin</span><span style="font-family:var(--hand);font-size:15px;color:var(--ink)"><b style="color:var(--terra)">142.</b> sayfa</span></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="field" style="width:60px;text-align:center;color:var(--ink3)">168</div>
+            <button class="btn p" style="flex:1;justify-content:center">Güncelle</button>
+          </div>
+          <div class="actions sb"><span class="txtbtn del">✓ kitabı bitir</span><button class="btn g sm">Tamam</button></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Kitap kulübü</b> · ilerleme</div>
+    </div>
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog taped tr">
+          <div class="dtitle">Yeni kitap</div>
+          <span class="fieldlbl">kitap adı</span><div class="field ph">Körlük</div>
+          <div style="height:10px"></div>
+          <span class="fieldlbl">toplam sayfa</span><div class="field ph">320</div>
+          <div class="actions"><button class="btn g sm">vazgeç</button><button class="btn p sm">başla</button></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Yeni kitap</b> · diyalog</div>
+    </div>
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog" style="transform:translateY(-50%) rotate(.5deg)">
+          <div class="dtitle"><span class="mini">← aktif</span> Okuduğumuz Kitaplar</div>
+          <div class="row-item"><span class="bul" style="color:var(--green)">✓</span><div><div style="font-family:var(--script);font-weight:700;font-size:17px;color:var(--ink);line-height:1">Körlük</div><div class="count">320 SAYFA</div></div></div>
+          <div class="row-item"><span class="bul" style="color:var(--green)">✓</span><div><div style="font-family:var(--script);font-weight:700;font-size:17px;color:var(--ink);line-height:1">Kürk Mantolu Madonna</div><div class="count">160 SAYFA</div></div></div>
+          <div class="row-item" style="border:none"><span class="bul" style="color:var(--green)">✓</span><div><div style="font-family:var(--script);font-weight:700;font-size:17px;color:var(--ink);line-height:1">Simyacı</div><div class="count">188 SAYFA</div></div></div>
+          <div class="actions"><button class="btn g sm">Tamam</button></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Okuduğumuz kitaplar</b> · geçmiş</div>
+    </div>
+  </div>
+
+  <div class="subhead">Hatıra defteri — diyaloglar</div>
+  <div class="stage sd">
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog taped">
+          <div class="dtitle">Hatıra Defteri <span class="mini" style="color:var(--terra)">＋ ekle</span></div>
+          <div style="max-height:320px;overflow:hidden">
+            <div style="padding:8px 0;border-bottom:1px dashed var(--line)"><div class="count" style="color:var(--terra)">12 ŞUBAT 2024, PAZARTESİ</div><div style="font-family:var(--script);font-weight:600;font-size:17px;color:var(--ink);line-height:1.15;margin-top:2px">tanıştığımız gün ✨</div></div>
+            <div style="padding:8px 0;border-bottom:1px dashed var(--line)"><div class="count" style="color:var(--terra)">14 ŞUBAT 2024, ÇARŞAMBA</div><div style="font-family:var(--script);font-weight:600;font-size:17px;color:var(--ink);line-height:1.15;margin-top:2px">ilk buluşmamız, o kafede saatlerce ☕</div></div>
+            <div style="padding:8px 0;border-bottom:1px dashed var(--line)"><div class="count" style="color:var(--terra)">9 NİSAN 2024, SALI</div><div style="font-family:var(--script);font-weight:600;font-size:17px;color:var(--ink);line-height:1.15;margin-top:2px">sahilde upuzun yürüyüş 🌊</div></div>
+            <div style="padding:8px 0"><div class="count" style="color:var(--terra)">2 TEMMUZ 2024, SALI</div><div style="font-family:var(--script);font-weight:600;font-size:17px;color:var(--ink);line-height:1.15;margin-top:2px">ilk tatilimiz 🧳</div></div>
+          </div>
+          <div class="actions"><button class="btn g sm">kapat</button></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Hatıra Defteri</b> · liste</div>
+    </div>
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog taped tr">
+          <div class="dtitle"><span class="mini">← geri</span> Hatıra Ekle</div>
+          <button class="btn g" style="width:100%;justify-content:flex-start"><span>📅</span> 14 Şubat 2024</button>
+          <div style="height:10px"></div>
+          <div class="note ph">O tarihte ne oldu?</div>
+          <div style="height:12px"></div>
+          <button class="btn p blk"><span>💾</span> Kaydet</button>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Hatıra Ekle</b> · diyalog</div>
+    </div>
+    <div class="unit"><div class="note">Hatıra Defteri, boş "takvim" kutusunun yerini aldı: tarih + o gün ne olduğu. Kart yüzünde küçük bir kitap ikonu ve "açmak için dokun"; içeride kronolojik anı akışı, uzun basınca sil.</div></div>
+  </div>
+
+  <div class="subhead">Manifesto — tam ekran</div>
+  <div class="stage sd">
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr dark" data-sb data-hi>
+        <div style="position:absolute;inset:0;background:#141210"></div>
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,.6)"></div>
+        <div style="position:absolute;top:54px;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:6px">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#e08aa0"><path d="M12 20.6S3.6 15.3 3.6 9.3c0-2.6 2-4.4 4.4-4.4 1.7 0 3 .9 4 2.3 1-1.4 2.3-2.3 4-2.3 2.4 0 4.4 1.8 4.4 4.4 0 6-8.4 11.3-8.4 11.3z"/></svg>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="#e0607e"><path d="M12 20.6S3.6 15.3 3.6 9.3c0-2.6 2-4.4 4.4-4.4 1.7 0 3 .9 4 2.3 1-1.4 2.3-2.3 4-2.3 2.4 0 4.4 1.8 4.4 4.4 0 6-8.4 11.3-8.4 11.3z"/></svg>
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="#c2533f"><path d="M12 20.6S3.6 15.3 3.6 9.3c0-2.6 2-4.4 4.4-4.4 1.7 0 3 .9 4 2.3 1-1.4 2.3-2.3 4-2.3 2.4 0 4.4 1.8 4.4 4.4 0 6-8.4 11.3-8.4 11.3z"/></svg>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="#e0607e"><path d="M12 20.6S3.6 15.3 3.6 9.3c0-2.6 2-4.4 4.4-4.4 1.7 0 3 .9 4 2.3 1-1.4 2.3-2.3 4-2.3 2.4 0 4.4 1.8 4.4 4.4 0 6-8.4 11.3-8.4 11.3z"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#e08aa0"><path d="M12 20.6S3.6 15.3 3.6 9.3c0-2.6 2-4.4 4.4-4.4 1.7 0 3 .9 4 2.3 1-1.4 2.3-2.3 4-2.3 2.4 0 4.4 1.8 4.4 4.4 0 6-8.4 11.3-8.4 11.3z"/></svg>
+        </div>
+        <div style="position:absolute;top:46px;right:14px;z-index:5;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px">✕</div>
+        <div class="g-gold" style="position:absolute;inset:96px 22px 40px;z-index:4;border-radius:6px;box-shadow:0 20px 50px -12px rgba(0,0,0,.7);overflow:hidden">
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transform:rotate(-3deg)">
+            <div style="font-family:var(--script);font-weight:700;font-size:26px;color:#4a3f35">manifestomuz</div>
+            <div style="font-family:var(--hand);font-size:13px;color:#6a5b49;text-align:center;max-width:180px;line-height:1.4">1. hep birbirimize karşı dürüst olacağız<br>2. her akşam iyi geceler öpücüğü<br>3. küslük en fazla 10 dakika…</div>
+          </div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Manifesto</b> · tam ekran görsel</div>
+    </div>
+    <div class="unit"><div class="note">"manifesto 101" bağlantısı, ikinizin el yazısı/asıl görselini alttan yukarı kayarak tam ekran açar; üstte küçülen kalp sırası, arka plan bulanık. Görsel yakınlaştırılabilir (pinch-zoom).</div></div>
+  </div>
+
+</section>
+
+<section class="sec" id="puanlar">
+  <div class="secHead">
+    <div class="idx">06 · EKRANLAR</div>
+    <h2>Puanlar</h2>
+    <p>İkinizin ortak değerlendirme defteri. <b>Kutular</b> (tiramisu, kafeler…) → içinde <b>item'lar</b> (bir mekan, bir gün) → her item'a ikiniz ayrı ayrı <b>10 üzerinden</b> puan + yorum. Item'ların fotoğrafı olabilir; ortalama <b>yalnızca item'da</b> washi bir etikette durur — <b>kutularda puan gösterilmez</b>, sadece kaç kayıt olduğu yazar.</p>
+  </div>
+
+  <div class="subhead">Kutular &amp; kutu detayı</div>
+  <div class="stage sd">
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb data-tab="rate">
+        <div class="content tab">
+          <div class="appbar"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.4l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></span><span class="ttl">puanlarımız</span><div class="add"><span style="font-size:20px">＋</span></div></div>
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px">
+            <div class="card r-1"><div style="font-family:var(--script);font-weight:700;font-size:18px;color:var(--ink);line-height:1.02">en iyi tiramisu</div><div style="margin-top:10px"><span class="count">8 KAYIT</span></div></div>
+            <div class="card r1"><div style="font-family:var(--script);font-weight:700;font-size:18px;color:var(--ink);line-height:1.02">gittiğimiz kafeler</div><div style="margin-top:10px"><span class="count">12 KAYIT</span></div></div>
+            <div class="card r1"><div style="font-family:var(--script);font-weight:700;font-size:18px;color:var(--ink);line-height:1.02">izlediğimiz filmler</div><div style="margin-top:10px"><span class="count">23 KAYIT</span></div></div>
+            <div class="card r-1"><div style="font-family:var(--script);font-weight:700;font-size:18px;color:var(--ink);line-height:1.02">tatillerimiz</div><div style="margin-top:10px"><span class="count">5 KAYIT</span></div></div>
+            <div class="card r-1"><div style="font-family:var(--script);font-weight:700;font-size:18px;color:var(--ink);line-height:1.02">restoranlar</div><div style="margin-top:10px"><span class="count">15 KAYIT</span></div></div>
+            <div class="card r1"><div style="font-family:var(--script);font-weight:700;font-size:18px;color:var(--ink);line-height:1.02">tarifler</div><div style="margin-top:10px"><span class="count">9 KAYIT</span></div></div>
+          </div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Kutular</b> · puanlarımız</div>
+    </div>
+
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb data-hi>
+        <div class="content" style="padding-bottom:20px">
+          <div class="dbar"><span class="back">←</span><span class="dtl">en iyi tiramisu</span></div>
+          <div class="card r-1" style="display:flex;gap:11px;margin-bottom:11px">
+            <div class="ph g-terra" style="width:58px;height:58px;border-radius:3px;flex:none"></div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px"><div style="font-family:var(--script);font-weight:700;font-size:17px;color:var(--ink);line-height:1">Moc Kafe</div><span class="avg"><span style="color:var(--terra)">★</span> 8.5</span></div>
+              <div class="count" style="margin-top:2px">12 TEMMUZ 2025</div>
+              <div style="border-top:1px dashed var(--line);margin:7px 0 6px"></div>
+              <div class="pline"><span class="who">esma</span><span class="score"><span>★</span>9</span><span class="rev">bayıldım 🤍</span></div>
+              <div class="pline" style="margin-top:3px"><span class="who">emin</span><span class="score"><span>★</span>8</span><span class="rev">fena değildi</span></div>
+            </div>
+          </div>
+          <div class="card r1" style="display:flex;gap:11px;margin-bottom:11px">
+            <div class="ph g-sage" style="width:58px;height:58px;border-radius:3px;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px">📷</div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px"><div style="font-family:var(--script);font-weight:700;font-size:17px;color:var(--ink);line-height:1">Ev yapımı</div><span class="avg"><span style="color:var(--terra)">★</span> 9.5</span></div>
+              <div class="count" style="margin-top:2px">3 HAZİRAN 2025</div>
+              <div style="border-top:1px dashed var(--line);margin:7px 0 6px"></div>
+              <div class="pline"><span class="who">esma</span><span class="score"><span>★</span>10</span><span class="rev">kusursuz</span></div>
+              <div class="pline" style="margin-top:3px"><span class="who">emin</span><span class="score"><span>★</span>9</span><span class="rev">bayıldım</span></div>
+            </div>
+          </div>
+          <div class="card r-1" style="display:flex;gap:11px">
+            <div class="ph g-rose" style="width:58px;height:58px;border-radius:3px;flex:none"></div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px"><div style="font-family:var(--script);font-weight:700;font-size:17px;color:var(--ink);line-height:1">Petra Roasting</div><span class="avg"><span style="color:var(--terra)">★</span> 7.0</span></div>
+              <div class="count" style="margin-top:2px">20 MAYIS 2025</div>
+              <div style="border-top:1px dashed var(--line);margin:7px 0 6px"></div>
+              <div class="pline"><span class="who">esma</span><span class="score"><span>★</span>7</span><span class="rev">idareli</span></div>
+              <div class="pline" style="margin-top:3px"><span class="who">emin</span><span style="color:var(--ink3)">— henüz</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="fab"><span style="font-size:17px">＋</span> item ekle</div>
+      </div></div></div>
+      <div class="cap"><b>Kutu detayı</b> · item'lar (foto + ortalama)</div>
+    </div>
+    <div class="unit"><div class="note">Detayda her item bir kart: solda kare fotoğraf (yoksa 📷), sağda başlık + gidilme tarihi (damga), ikinizin puan &amp; kısa yorumu. Sağ üstte washi ortalama etiketi. Uzun basınca sil, "＋ item ekle" sağ altta.</div></div>
+  </div>
+
+  <div class="subhead">Puanlar — diyaloglar</div>
+  <div class="stage sd">
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog taped tr">
+          <div class="dtitle">Yeni kutu</div>
+          <span class="fieldlbl">ne puanlayacağız?</span>
+          <div class="field ph">tiramisu</div>
+          <div class="actions"><button class="btn g sm">vazgeç</button><button class="btn p sm">oluştur</button></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Yeni kutu</b> · diyalog</div>
+    </div>
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog taped">
+          <div class="dtitle">Yeni item</div>
+          <span class="fieldlbl">itemin adı</span><div class="field ph">Moc Kafe</div>
+          <div style="height:10px"></div>
+          <button class="btn g" style="width:100%;justify-content:flex-start"><span>📅</span> gidilme tarihi seç</button>
+          <div style="height:9px"></div>
+          <button class="btn g" style="width:100%;justify-content:flex-start"><span>📷</span> fotoğraf ekle (opsiyonel)</button>
+          <div class="actions"><button class="btn g sm">vazgeç</button><button class="btn p sm">ekle</button></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Yeni item</b> · tarih + opsiyonel foto</div>
+    </div>
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog taped" style="left:12px;right:12px;top:44px;bottom:14px;transform:rotate(-.5deg);overflow:hidden">
+          <div class="dtitle">Moc Kafe</div>
+          <div class="g-terra" style="height:118px;border-radius:4px;position:relative;margin-bottom:10px"><div style="position:absolute;right:6px;bottom:6px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px">📷</div></div>
+          <div style="margin-bottom:8px"><div style="font-family:var(--stamp);font-size:9px;color:var(--ink3);text-transform:uppercase">esma</div><div class="pline" style="margin-top:1px"><span class="score" style="font-size:14px"><span>★</span> 9/10</span></div><div style="font-family:var(--script);font-weight:600;font-size:15px;color:var(--ink2)">"bayıldım, tekrar gideriz 🤍"</div></div>
+          <div style="border-top:1px dashed var(--line);padding-top:8px;margin-bottom:8px"><div style="font-family:var(--stamp);font-size:9px;color:var(--ink3);text-transform:uppercase">emin</div><div class="pline" style="margin-top:1px"><span class="score" style="font-size:14px"><span>★</span> 8/10</span></div><div style="font-family:var(--script);font-weight:600;font-size:15px;color:var(--ink2)">"fena değildi"</div></div>
+          <div style="border-top:1px dashed var(--line);padding-top:9px"><div style="font-family:var(--stamp);font-size:9px;color:var(--terra);text-transform:uppercase;margin-bottom:3px">senin puanın</div>
+            <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span class="off">★</span><span class="off">★</span></div>
+            <div class="field ph" style="margin-top:8px">yorumun…</div>
+          </div>
+          <div class="actions"><button class="btn g sm">vazgeç</button><button class="btn p sm">kaydet</button></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Değerlendirme</b> · foto + puan + yorum</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="listeler">
+  <div class="secHead">
+    <div class="idx">07 · EKRANLAR</div>
+    <h2>Listelerimiz</h2>
+    <p>Ortak listeleriniz — her biri kapak fotoğraflı bir polaroid. İçeride <b>gelecek</b> (yapılacak/gidilecek) ve <b>geçmiş</b> (birlikte tamamladığımız) olarak iki ayraç. Öğeye uzun basınca "yapıldı" işaretlenir ya da silinir.</p>
+  </div>
+
+  <div class="subhead">Listeler &amp; liste detayı</div>
+  <div class="stage sd">
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb data-tab="lists">
+        <div class="content tab">
+          <div class="appbar"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.6S3.6 15.3 3.6 9.3c0-2.6 2-4.4 4.4-4.4 1.7 0 3 .9 4 2.3 1-1.4 2.3-2.3 4-2.3 2.4 0 4.4 1.8 4.4 4.4 0 6-8.4 11.3-8.4 11.3z"/></svg></span><span class="ttl">listelerimiz</span><div class="add"><span style="font-size:20px">＋</span></div></div>
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px">
+            <div class="polaroid r-1"><div class="pic g-sage" style="height:96px"></div><div style="padding:6px 4px 9px;text-align:center"><div style="font-family:var(--script);font-weight:700;font-size:16px;color:var(--ink);line-height:1">gidilecek yerler</div><div class="count" style="margin-top:3px">14 ÖĞE · 3 TAMAM</div></div></div>
+            <div class="polaroid r1"><div class="pic g-blue" style="height:96px"></div><div style="padding:6px 4px 9px;text-align:center"><div style="font-family:var(--script);font-weight:700;font-size:16px;color:var(--ink);line-height:1">izlenecek filmler</div><div class="count" style="margin-top:3px">8 ÖĞE</div></div></div>
+            <div class="polaroid r1"><div class="pic g-terra" style="height:96px"></div><div style="padding:6px 4px 9px;text-align:center"><div style="font-family:var(--script);font-weight:700;font-size:16px;color:var(--ink);line-height:1">beraber tarifler</div><div class="count" style="margin-top:3px">11 ÖĞE · 2 TAMAM</div></div></div>
+            <div class="polaroid r-1"><div class="pic g-rose" style="height:96px"></div><div style="padding:6px 4px 9px;text-align:center"><div style="font-family:var(--script);font-weight:700;font-size:16px;color:var(--ink);line-height:1">hayaller listemiz</div><div class="count" style="margin-top:3px">5 ÖĞE</div></div></div>
+          </div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Listeler</b> · listelerimiz</div>
+    </div>
+
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb data-hi>
+        <div class="content" style="padding-bottom:20px">
+          <div class="dbar"><span class="back">←</span><span class="dtl">gidilecek yerler</span></div>
+          <div class="seg" style="margin-bottom:10px"><div class="s on">gelecek (11)</div><div class="s">geçmiş (3)</div></div>
+          <div class="polaroid taped" style="margin-bottom:12px"><div class="pic g-sage" style="height:104px"></div></div>
+          <div class="row-item"><span class="bul">♡</span><span class="txt">Kapadokya</span></div>
+          <div class="row-item"><span class="bul">♡</span><span class="txt">Roma — 5 gün</span></div>
+          <div class="row-item"><span class="bul">♡</span><span class="txt">Şirince bağ evi</span></div>
+          <div class="row-item"><span class="bul">♡</span><span class="txt">Karadeniz turu</span></div>
+          <div class="row-item" style="border:none"><span class="bul">♡</span><span class="txt">Sahilde kamp 🏕️</span></div>
+        </div>
+        <div class="fab"><span style="font-size:17px">＋</span> ekle</div>
+      </div></div></div>
+      <div class="cap"><b>Liste detayı</b> · gelecek ayracı</div>
+    </div>
+
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb data-hi>
+        <div class="content" style="padding-bottom:20px">
+          <div class="dbar"><span class="back">←</span><span class="dtl">gidilecek yerler</span></div>
+          <div class="seg" style="margin-bottom:10px"><div class="s">gelecek (11)</div><div class="s on">geçmiş (3)</div></div>
+          <div class="polaroid taped" style="margin-bottom:12px"><div class="pic g-sage" style="height:104px"></div></div>
+          <div class="row-item visited"><span class="bul">♥</span><span class="txt">Assos — gün batımı</span><span class="vdate">12 TEM '25</span></div>
+          <div class="row-item visited"><span class="bul">♥</span><span class="txt">Alaçatı</span><span class="vdate">3 HAZ '25</span></div>
+          <div class="row-item visited" style="border:none"><span class="bul">♥</span><span class="txt">Abant gölü</span><span class="vdate">20 MAY '25</span></div>
+          <div style="text-align:center;margin-top:22px;font-family:var(--script);font-weight:600;font-size:18px;color:var(--ink2)">birlikte 3 yeri gördük 🤍</div>
+        </div>
+        <div class="fab"><span style="font-size:17px">＋</span> ekle</div>
+      </div></div></div>
+      <div class="cap"><b>Liste detayı</b> · geçmiş ayracı</div>
+    </div>
+  </div>
+
+  <div class="subhead">Listelerimiz — diyaloglar</div>
+  <div class="stage sd">
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog taped">
+          <div class="dtitle">öğe seçenekleri</div>
+          <div class="count" style="margin-bottom:8px">"KAPADOKYA"</div>
+          <div class="row-item" style="border-bottom:1px dashed var(--line)"><span class="bul" style="color:var(--green)">✓</span><span class="txt">yapıldı 😎</span></div>
+          <div class="row-item" style="border:none"><span class="bul" style="color:var(--err)">🗑</span><span class="txt" style="color:var(--err)">sil</span></div>
+          <div class="actions"><button class="btn g sm">vazgeç</button></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Öğe aksiyonları</b> · uzun bas</div>
+    </div>
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog taped tr">
+          <div class="dtitle">Yeni liste</div>
+          <div style="height:104px;border:1.5px dashed var(--line2);border-radius:6px;background:var(--kraft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--terra);margin-bottom:11px"><span style="font-size:26px">📷</span><span style="font-family:var(--hand);font-size:13px;color:var(--ink2)">kapak ekle</span></div>
+          <span class="fieldlbl">liste adı</span><div class="field ph">Yeni listemizin adı</div>
+          <div class="actions"><button class="btn g sm">vazgeç</button><button class="btn p sm">oluştur</button></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Yeni liste</b> · kapak + ad</div>
+    </div>
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog taped">
+          <div class="dtitle">Yeni öğe</div>
+          <span class="fieldlbl">ne ekleyelim?</span><div class="field ph">Kapadokya…</div>
+          <div class="actions"><button class="btn g sm">vazgeç</button><button class="btn p sm">ekle</button></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Yeni öğe</b> · diyalog</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="genel">
+<style>
+#genel .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--kraft);border-top-color:var(--terra)}
+#genel .board{background:#f4ecd8;background-image:radial-gradient(rgba(120,90,50,.055) 1px,transparent 1.4px);background-size:15px 15px;border-radius:16px;padding:26px;border:1px solid rgba(0,0,0,.14);box-shadow:0 24px 60px -34px #000}
+#genel .boardwrap{max-width:1180px;margin:0 auto;padding:0 22px;display:grid;gap:20px}
+</style>
+  <div class="secHead">
+    <div class="idx">08 · EKRANLAR</div>
+    <h2>Splash &amp; Genel Öğeler</h2>
+    <p>Açılış ekranı (uygulama adı/logo <b>yok</b> — açık kağıt kapak, mühür içinde kalp, "sen hep benimlesin"), alt navigasyon, boş durumlar, silme onayı, snackbar ve yüklenme — hepsi aynı defter diliyle.</p>
+  </div>
+
+  <div class="subhead">Splash</div>
+  <div class="stage sd">
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr">
+        <div style="position:absolute;inset:0;background:linear-gradient(158deg,#f3ead4,#e9dcbf)"></div>
+        <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(120,90,50,.055) 1px,transparent 1.5px);background-size:13px 13px;opacity:.8"></div>
+        <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);width:80px;height:20px;background:#0e0c0a;border-radius:12px;z-index:20"></div>
+        <div style="position:absolute;inset:20px;border:1.6px dashed rgba(194,83,63,.42);border-radius:18px"></div>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 34px">
+          <div style="width:104px;height:104px;border-radius:50%;border:1.6px solid var(--terra);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 4px rgba(194,83,63,.10)">
+            <svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="var(--terra)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.4S4 15.3 4 9.6C4 7.1 5.9 5.3 8.1 5.3c1.6 0 3 .9 3.9 2.3.9-1.4 2.3-2.3 3.9-2.3 2.2 0 4.1 1.8 4.1 4.3 0 5.7-8 10.8-8 10.8z"/></svg>
+          </div>
+          <div style="font-family:var(--script);font-weight:700;font-size:38px;color:var(--ink);line-height:1.08;margin-top:24px;transform:rotate(-1deg)">sen hep benimlesin</div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Splash</b> · açılış · "sen hep benimlesin"</div>
+    </div>
+  </div>
+
+  <div class="subhead">Alt navigasyon — seçilen tasarım</div>
+  <div class="stage sd">
+    <div class="unit"><div class="navframe"><div class="hint"><i></i><i></i></div><div data-navfinal="heart"></div></div><div class="cap"><b>Kesin tasarım</b> · Günün Akışı seçili (açılış)</div></div>
+    <div class="unit"><div class="navframe"><div class="hint"><i></i><i></i></div><div data-navfinal="star"></div></div><div class="cap">Puanlar seçili — ikon içi dolu terracotta olur</div></div>
+  </div>
+  <div class="panel" style="margin-top:6px">
+    <div class="card2">
+      <div style="font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Nasıl çalışır</div>
+      <div style="color:var(--mut);font-size:14px;line-height:1.8">
+        Kraft zemin, kesikli üst kenar. Üç sekme — ikon + el yazısı etiket alt alta. <b style="color:var(--ink)">Seçili sekmenin ikonu içi boş (outline) hâlden içi dolu terracotta'ya döner</b> (yazı da terracotta olur); üstünde ya da altında çizgi, nokta gibi <b style="color:var(--ink)">hiçbir ek gösterge yoktur</b>. Pasif sekmeler içi boş ve soluk mürekkep (ink3) rengindedir. Sıra: <b style="color:var(--ink)">Puanlar · Günün Akışı · Listelerimiz</b>; uygulama açılışta ortadaki <b style="color:var(--ink)">Günün Akışı</b> seçili gelir. Orta sekmenin ikonu bir kalptir — pasifken içi boş, seçiliyken içi dolu terracotta.
+      </div>
+    </div>
+  </div>
+
+  <div class="subhead">Durumlar &amp; geri bildirim</div>
+  <div class="stage sd">
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb data-tab="lists">
+        <div class="content tab">
+          <div class="appbar"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.6S3.6 15.3 3.6 9.3c0-2.6 2-4.4 4.4-4.4 1.7 0 3 .9 4 2.3 1-1.4 2.3-2.3 4-2.3 2.4 0 4.4 1.8 4.4 4.4 0 6-8.4 11.3-8.4 11.3z"/></svg></span><span class="ttl">listelerimiz</span><div class="add"><span style="font-size:20px">＋</span></div></div>
+          <div class="empty">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20.4S4 15.3 4 9.6C4 7.1 5.9 5.3 8.1 5.3c1.6 0 3 .9 3.9 2.3.9-1.4 2.3-2.3 3.9-2.3 2.2 0 4.1 1.8 4.1 4.3 0 5.7-8 10.8-8 10.8z"/></svg></div>
+            <div class="t">henüz listemiz yok</div>
+            <div class="s">birlikte bir tane oluşturalım</div>
+          </div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Boş durum</b> · sıcak &amp; davetkâr</div>
+    </div>
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb>
+        <div class="paperbg"></div><div class="scrim"></div>
+        <div class="dialog taped tr">
+          <div class="dtitle">Liste silinsin mi?</div>
+          <div style="font-family:var(--hand);font-size:14px;color:var(--ink2);line-height:1.45">"gidilecek yerler" ve içindeki her şey kalıcı olarak silinecek.</div>
+          <div class="actions"><button class="btn g sm">vazgeç</button><span class="txtbtn del" style="padding:7px 6px">Sil</span></div>
+        </div>
+      </div></div></div>
+      <div class="cap"><b>Silme onayı</b> · yıkıcı eylem</div>
+    </div>
+    <div class="unit">
+      <div class="phone"><div class="screen"><div class="scr" data-sb data-tab="home">
+        <div class="content tab">
+          <div class="appbar"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.6S3.6 15.3 3.6 9.3c0-2.6 2-4.4 4.4-4.4 1.7 0 3 .9 4 2.3 1-1.4 2.3-2.3 4-2.3 2.4 0 4.4 1.8 4.4 4.4 0 6-8.4 11.3-8.4 11.3z"/></svg></span><span class="ttl">Günün Akışı</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:70%;gap:14px">
+            <div class="spin"></div>
+            <div style="font-family:var(--script);font-weight:600;font-size:20px;color:var(--ink2)">yükleniyor…</div>
+          </div>
+        </div>
+        <div class="snack">✓ Fotoğraf eklendi</div>
+      </div></div></div>
+      <div class="cap"><b>Yükleniyor</b> + <b>snackbar</b></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:6px">
+    <div class="card2">
+      <div style="font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Boş durum metinleri</div>
+      <div style="color:var(--mut);font-size:14px;line-height:1.8">
+        <b style="color:var(--ink)">Puanlar:</b> "henüz rating yok" • <b style="color:var(--ink)">Kutu detay:</b> "henüz bir şey eklemedik — ilk item'ı ekleyelim" • <b style="color:var(--ink)">Listeler:</b> "henüz listemiz yok — birlikte bir tane oluşturalım" • <b style="color:var(--ink)">Gelecek:</b> "buraya yeni hayaller ekleyelim" • <b style="color:var(--ink)">Geçmiş:</b> "henüz birlikte tamamladığımız yok, ama olacak" • <b style="color:var(--ink)">Hatıra:</b> "henüz bir hatıra yok — eklemek için + " . <br>Ton her zaman sıcak, çoğul ("biz") ve umutlu. Uygulamanın mevcut esprili dili (🫢 🥺 🤍) korunur.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="flutter">
+  <div class="secHead">
+    <div class="idx">09 · AKTARIM</div>
+    <h2>Flutter'a Aktarım</h2>
+    <p>Bu dili doğrudan koda taşıman için hazır parçalar: renk sabitleri, yazı stilleri ve kilit dekorasyon reçeteleri. Fontlar için <b>google_fonts</b> paketi en pratiği (Caveat · Patrick Hand · Special Elite). Aşağıdakileri bir <code style="font-family:'Special Elite';font-size:12px">core/theme.dart</code> içinde toplayabilirsin.</p>
+  </div>
+  <div class="panel">
+    <div class="subhead" style="margin-top:2px">1 · Renk sabitleri</div>
+    <div class="codeblk"><span class="c">// core/theme.dart</span>
+<span class="k">import</span> <span class="s">'package:flutter/material.dart'</span>;
+
+<span class="k">class</span> Sd {
+  <span class="k">static const</span> paper     = Color(<span class="s">0xFFF4ECD8</span>); <span class="c">// zemin</span>
+  <span class="k">static const</span> card      = Color(<span class="s">0xFFFFFDF5</span>); <span class="c">// kart / polaroid</span>
+  <span class="k">static const</span> kraft     = Color(<span class="s">0xFFECE0C6</span>); <span class="c">// nav / segment</span>
+  <span class="k">static const</span> edge      = Color(<span class="s">0xFFE6D7B6</span>); <span class="c">// kart kenarı</span>
+  <span class="k">static const</span> line      = Color(<span class="s">0xFFD8C39A</span>); <span class="c">// kesikli ayraç</span>
+  <span class="k">static const</span> ink       = Color(<span class="s">0xFF4A3F35</span>); <span class="c">// ana metin</span>
+  <span class="k">static const</span> ink2      = Color(<span class="s">0xFF7A6A55</span>); <span class="c">// ikincil</span>
+  <span class="k">static const</span> ink3      = Color(<span class="s">0xFF9A8A70</span>); <span class="c">// etiket / soluk</span>
+  <span class="k">static const</span> terra     = Color(<span class="s">0xFFC2533F</span>); <span class="c">// ana aksan</span>
+  <span class="k">static const</span> terraDeep = Color(<span class="s">0xFF8A3325</span>); <span class="c">// kenar / gölge</span>
+  <span class="k">static const</span> rose      = Color(<span class="s">0xFFE08AA0</span>); <span class="c">// esma</span>
+  <span class="k">static const</span> blue      = Color(<span class="s">0xFF7F97BD</span>); <span class="c">// emin</span>
+  <span class="k">static const</span> green     = Color(<span class="s">0xFF7C8F5B</span>); <span class="c">// tamam / yapıldı</span>
+  <span class="k">static const</span> err       = Color(<span class="s">0xFFB23A2E</span>); <span class="c">// sil / hata</span>
+  <span class="k">static const</span> tape      = Color(<span class="s">0x99FFDD80</span>); <span class="c">// washi bant (%60)</span>
+}</div>
+
+    <div class="subhead">2 · Yazı stilleri (google_fonts)</div>
+    <div class="codeblk"><span class="c">// pubspec.yaml →  dependencies:  google_fonts: ^6.2.1</span>
+<span class="k">import</span> <span class="s">'package:google_fonts/google_fonts.dart'</span>;
+
+<span class="k">class</span> T {
+  <span class="c">// başlıklar &amp; notlar — el yazısı</span>
+  <span class="k">static final</span> screenTitle = GoogleFonts.caveat(fontSize: <span class="s">30</span>, fontWeight: FontWeight.w700, color: Sd.ink, height: <span class="s">.9</span>);
+  <span class="k">static final</span> dialogTitle = GoogleFonts.caveat(fontSize: <span class="s">23</span>, fontWeight: FontWeight.w700, color: Sd.ink);
+  <span class="k">static final</span> cardTitle   = GoogleFonts.caveat(fontSize: <span class="s">20</span>, fontWeight: FontWeight.w700, color: Sd.ink);
+  <span class="k">static final</span> note        = GoogleFonts.caveat(fontSize: <span class="s">17</span>, fontWeight: FontWeight.w600, color: Sd.ink);
+  <span class="c">// gövde &amp; buton — okunaklı el yazısı</span>
+  <span class="k">static final</span> body        = GoogleFonts.patrickHand(fontSize: <span class="s">15</span>, color: Sd.ink);
+  <span class="k">static final</span> hint        = GoogleFonts.patrickHand(fontSize: <span class="s">13</span>, color: Sd.ink2);
+  <span class="c">// etiket &amp; damga — daktilo, ALL CAPS, harf aralığı</span>
+  <span class="k">static final</span> label       = GoogleFonts.specialElite(fontSize: <span class="s">8.5</span>, letterSpacing: <span class="s">1</span>, color: Sd.ink3);
+  <span class="k">static final</span> stampNum    = GoogleFonts.specialElite(fontSize: <span class="s">12</span>, color: Sd.terra);
+}</div>
+
+    <div class="subhead">3 · Dekorasyon reçeteleri</div>
+    <div class="codeblk"><span class="c">// KAĞIT ZEMİN — Scaffold(backgroundColor: Sd.paper). Nokta doku için</span>
+<span class="c">// küçük bir 'assets/paper_dots.png' (15px) verip DecorationImage(repeat: repeat).</span>
+
+<span class="c">// KART (hafif eğik, yumuşak gölge)</span>
+BoxDecoration paperCard() => BoxDecoration(
+  color: Sd.card,
+  borderRadius: BorderRadius.circular(<span class="s">4</span>),
+  border: Border.all(color: Sd.edge),
+  boxShadow: <span class="k">const</span> [BoxShadow(color: Color(<span class="s">0x2E4A3F35</span>), blurRadius: <span class="s">18</span>, offset: Offset(<span class="s">0</span>, <span class="s">8</span>))],
+);
+<span class="c">// eğim: Transform.rotate(angle: -0.012, child: ...)  // ±0.6°–1.8°</span>
+
+<span class="c">// BİRİNCİL BUTON — terracotta + mürekkep kenar + sert 'ofset' gölge</span>
+Widget sdPrimary(String t, VoidCallback onTap) => DecoratedBox(
+  decoration: BoxDecoration(
+    borderRadius: BorderRadius.circular(<span class="s">7</span>),
+    boxShadow: <span class="k">const</span> [BoxShadow(color: Color(<span class="s">0x598A3325</span>), offset: Offset(<span class="s">2</span>, <span class="s">2</span>), blurRadius: <span class="s">0</span>)],
+  ),
+  child: ElevatedButton(
+    style: ElevatedButton.styleFrom(
+      backgroundColor: Sd.terra, foregroundColor: <span class="k">const</span> Color(<span class="s">0xFFFFF8EE</span>),
+      side: <span class="k">const</span> BorderSide(color: Sd.terraDeep, width: <span class="s">1.5</span>),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(<span class="s">7</span>)),
+      elevation: <span class="s">0</span>, textStyle: T.body,
+    ),
+    onPressed: onTap, child: Text(t),
+  ),
+);
+
+<span class="c">// WASHI BANT — kartın üstüne Positioned + hafif dönük</span>
+Widget washi() => Transform.rotate(
+  angle: -0.07,
+  child: Container(width: <span class="s">56</span>, height: <span class="s">16</span>, color: Sd.tape),
+);
+
+<span class="c">// POLAROID — beyaz çerçeve + kare foto + altına Caveat başlık</span>
+Widget polaroid(Widget pic, String cap) => Container(
+  padding: <span class="k">const</span> EdgeInsets.fromLTRB(<span class="s">6</span>, <span class="s">6</span>, <span class="s">6</span>, <span class="s">0</span>),
+  color: Colors.white,
+  child: Column(children: [
+    AspectRatio(aspectRatio: <span class="s">1</span>, child: pic),
+    Padding(padding: <span class="k">const</span> EdgeInsets.symmetric(vertical: <span class="s">6</span>), child: Text(cap, style: T.note)),
+  ]),
+);
+
+<span class="c">// KESİKLİ AYRAÇ — DottedBorder paketi ya da 1px 'dash' asset; renk Sd.line</span>
+<span class="c">// ÇİZGİLİ NOT — TextField(style: T.note) + arka planda tekrarlı çizgi (asset/CustomPaint)</span></div>
+
+    <div class="card2" style="margin-top:16px">
+      <div style="font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Not</div>
+      <div style="color:var(--mut);font-size:14px;line-height:1.7">Bunlar temel jetonlar. Hemen altta (<b style="color:var(--ink)">10 · Claude Code'a Teslim</b>) tüm bu parçaların <b style="color:var(--ink)">hazır widget kodları</b>, kurulum adımları ve Claude Code'a yapıştırabileceğin bir <b style="color:var(--ink)">uyarlama brief'i</b> var.</div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="sec" id="claudecode">
+<style>
+#claudecode .codeblk{margin-bottom:14px}
+#claudecode .map{margin-top:4px}
+#claudecode .maprow{display:grid;grid-template-columns:250px 1fr;gap:16px;padding:13px 2px;border-bottom:1px dashed var(--line)}
+#claudecode .maprow:last-child{border-bottom:none}
+#claudecode .fn{font-family:'Special Elite',monospace;font-size:11.5px;color:#e3a06a;line-height:1.55;word-break:break-word}
+#claudecode .do{color:var(--mut);font-size:13.5px;line-height:1.7}
+#claudecode .do b{color:var(--ink)}
+@media(max-width:620px){#claudecode .maprow{grid-template-columns:1fr;gap:4px}}
+</style>
+  <div class="secHead">
+    <div class="idx">10 · TESLİM</div>
+    <h2>Claude Code'a Teslim</h2>
+    <p>Bu tasarımı gerçek uygulamana giydirmek için ihtiyacın olan her şey tek yerde: Claude Code'a yapıştıracağın <b>brief</b>, <b>kurulum</b>, <b>hazır widget kütüphanesi</b> (seçilen navbar dâhil) ve <b>ekran ekran uyarlama planı</b>. Lojik hazır — bu paket yalnızca görünümü değiştirir.</p>
+  </div>
+  <div class="panel">
+
+    <div class="subhead" style="margin-top:2px">A · Claude Code brief'i (kopyala-yapıştır)</div>
+    <div class="codeblk"># ↓↓↓ Claude Code'a bunu yapıştır ↓↓↓
+
+zimbom adlı mevcut Flutter uygulamama "Sevgi Defteri" tasarımını giydir.
+
+BAĞLAM
+- İki kişilik özel bir çift/anı uygulaması (esma &amp; emin).
+- Tüm iş mantığı, Firestore stream'leri, modeller ve servisler HAZIR ve çalışıyor.
+- Kimlik sabitleri: core/consts.dart -&gt; user="esma", ben=user, o="emin". DEĞİŞTİRME.
+
+GÖREV
+- YALNIZCA görünüm katmanını değiştir. Hiçbir stream, model, servis veya
+  iş mantığına dokunma. Buton konumu, layout, diyalog düzeni serbestçe
+  değişebilir; ama okunan/yazılan veri ve akış aynı kalmalı.
+- Referans: zimbom-SevgiDefteri-tasarim-sistemi.html (bu dosya). Renkler,
+  tipografi, bileşenler ve her ekranın nasıl görüneceği orada.
+
+KURALLAR
+- Renk &amp; yazı için tek kaynak: core/sd_theme.dart (Sd + T). Sabit renk yazma,
+  hep Sd.* kullan. Fontlar google_fonts: Caveat, Patrick Hand, Special Elite.
+- Bölüm C'deki hazır widget'ları oluştur ve HER ekranda kullan: SdBottomNav,
+  PaperBackground/PaperScaffold, PaperCard, WashiTape, Polaroid, DateStamp,
+  SdPrimaryButton/SdGhostButton, SdDialog, StarSelector, SegmentTabs, SdEmptyState.
+- Navbar = SdBottomNav: seçili sekmenin ikonu içi boş -&gt; içi DOLU terracotta
+  olur (yazı da terracotta); üstte/altta ek gösterge yok. Açılış index 1.
+- Puanlar: kutularda ORTALAMA PUAN GÖSTERME (sadece kayıt sayısı). Ortalama
+  yalnızca item içinde, washi etikette durur.
+- Listeler "geçmiş": üstü çizili/soluk YAPMA. Dolu kalp + washi tarih ile
+  "gidilmiş ama en az gelecekler kadar değerli" göster.
+- Fotoğraf akışları (image_picker) ve tam ekran görüntüleyici aynı çalışsın;
+  yalnızca çerçeve/buton stilleri Sevgi Defteri'ne dönsün.
+
+ADIMLAR
+1) core/sd_theme.dart + widget kütüphanesini ekle (Bölüm C).
+2) root_screen.dart -&gt; SdBottomNav.
+3) Bölüm D'deki ekran ekran plana göre sırayla giydir.
+4) Her ekranı çalıştır, bu dosyadaki görselle karşılaştır, farkları düzelt.</div>
+
+    <div class="subhead">B · Kurulum — pubspec &amp; fontlar</div>
+    <div class="codeblk"><span class="c"># pubspec.yaml</span>
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1      <span class="c"># Caveat · Patrick Hand · Special Elite</span>
+  image_picker: ^1.1.2      <span class="c"># (zaten projede var)</span>
+
+<span class="c"># İnternetsiz / production için fontları GÖMMEK istersen (paket yerine):</span>
+<span class="c">#  1) Caveat, PatrickHand, SpecialElite .ttf dosyalarını assets/fonts/ altına koy</span>
+<span class="c">#  2) pubspec.yaml -&gt; flutter: fonts: - family: Caveat / fonts: - asset: ...</span>
+<span class="c">#  3) T sınıfında GoogleFonts.caveat() yerine TextStyle(fontFamily: "Caveat") yaz</span>
+
+<span class="c"># EKSTRA PAKET GEREKMEZ:</span>
+<span class="c">#  kağıt dokusu -&gt; CustomPaint · eğim -&gt; Transform.rotate</span>
+<span class="c">#  washi/polaroid -&gt; Container + Transform.rotate · gölge -&gt; BoxShadow</span>
+<span class="c">#  Hepsi saf Flutter. Sadece fontlar (google_fonts) ve mevcut image_picker.</span></div>
+
+    <div class="subhead">C · Hazır widget kütüphanesi</div>
+    <div class="codeblk"><span class="c">// ============================== core/sd_theme.dart</span>
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+class Sd {
+  static const paper     = Color(0xFFF4ECD8); <span class="c">// zemin</span>
+  static const paper2    = Color(0xFFEFE6CF);
+  static const card      = Color(0xFFFFFDF5); <span class="c">// kart / polaroid</span>
+  static const kraft     = Color(0xFFECE0C6); <span class="c">// nav / segment</span>
+  static const edge      = Color(0xFFE6D7B6); <span class="c">// kart kenarı</span>
+  static const line      = Color(0xFFD8C39A); <span class="c">// kesikli ayraç</span>
+  static const line2     = Color(0xFFC9B48C);
+  static const ink       = Color(0xFF4A3F35); <span class="c">// ana metin</span>
+  static const ink2      = Color(0xFF7A6A55); <span class="c">// ikincil</span>
+  static const ink3      = Color(0xFF9A8A70); <span class="c">// etiket / pasif</span>
+  static const terra     = Color(0xFFC2533F); <span class="c">// ANA AKSAN</span>
+  static const terraDeep = Color(0xFF8A3325); <span class="c">// kenar / gölge</span>
+  static const rose      = Color(0xFFE08AA0); <span class="c">// esma</span>
+  static const blue      = Color(0xFF7F97BD); <span class="c">// emin</span>
+  static const green     = Color(0xFF7C8F5B);
+  static const err       = Color(0xFFB23A2E); <span class="c">// sil / hata</span>
+  static const tape      = Color(0x99FFDD80); <span class="c">// washi bant (%60)</span>
+  static const cream     = Color(0xFFFFF8EE); <span class="c">// terracotta üstü yazı</span>
+}
+
+class T {
+  static TextStyle get screenTitle =&gt; GoogleFonts.caveat(fontSize: 30, fontWeight: FontWeight.w700, color: Sd.ink, height: .9);
+  static TextStyle get dialogTitle =&gt; GoogleFonts.caveat(fontSize: 23, fontWeight: FontWeight.w700, color: Sd.ink);
+  static TextStyle get cardTitle   =&gt; GoogleFonts.caveat(fontSize: 20, fontWeight: FontWeight.w700, color: Sd.ink);
+  static TextStyle get note        =&gt; GoogleFonts.caveat(fontSize: 17, fontWeight: FontWeight.w600, color: Sd.ink);
+  static TextStyle get body        =&gt; GoogleFonts.patrickHand(fontSize: 15, color: Sd.ink);
+  static TextStyle get hint        =&gt; GoogleFonts.patrickHand(fontSize: 13, color: Sd.ink2);
+  static TextStyle get label       =&gt; GoogleFonts.specialElite(fontSize: 8.5, letterSpacing: 1, color: Sd.ink3);
+  static TextStyle get stampNum    =&gt; GoogleFonts.specialElite(fontSize: 12, color: Sd.terra);
+}</div>
+    <div class="codeblk"><span class="c">// ============================== widgets/sd_bottom_nav.dart</span>
+<span class="c">// SEÇİLEN NAVBAR. Aktif sekmenin ikonu içi boş (outline) hâlden içi DOLU</span>
+<span class="c">// terracotta'ya döner; yazısı da terracotta olur. Üstte/altta çizgi, nokta,</span>
+<span class="c">// ek gösterge YOK. Kraft zemin + kesikli üst kenar.</span>
+import 'package:flutter/material.dart';
+import '../core/sd_theme.dart';
+
+class SdBottomNav extends StatelessWidget {
+  final int index;                 <span class="c">// 0 Puanlar · 1 Günün Akışı · 2 Listelerimiz</span>
+  final ValueChanged&lt;int&gt; onTap;
+  const SdBottomNav({super.key, required this.index, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        color: Sd.kraft,
+        border: Border(top: BorderSide(color: Sd.line2)), <span class="c">// kesikli isteğe bağlı (aşağıda not)</span>
+      ),
+      padding: EdgeInsets.only(top: 8, bottom: 8 + MediaQuery.of(context).padding.bottom),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          <span class="c">// _item(index, PASİF ikon = outline, AKTİF ikon = dolu, etiket)</span>
+          _item(0, Icons.star_border_rounded,     Icons.star_rounded,       'Puanlar'),
+          _item(1, Icons.favorite_border_rounded, Icons.favorite_rounded,   'Günün Akışı'),
+          _item(2, Icons.menu_book_outlined,      Icons.menu_book_rounded,  'Listelerimiz'),
+        ],
+      ),
+    );
+  }
+
+  Widget _item(int i, IconData off, IconData on, String label) {
+    final active = i == index;
+    final color = active ? Sd.terra : Sd.ink3;   <span class="c">// aktif: terracotta · pasif: soluk</span>
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () =&gt; onTap(i),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(active ? on : off, color: color, size: 24), <span class="c">// içi boş -&gt; içi dolu</span>
+          const SizedBox(height: 3),
+          Text(label, style: T.hint.copyWith(color: color)),
+        ],
+      ),
+    );
+  }
+}
+
+<span class="c">// root_screen.dart içinde:</span>
+<span class="c">//   Scaffold(</span>
+<span class="c">//     body: IndexedStack(index: _i, children: _pages),</span>
+<span class="c">//     bottomNavigationBar: SdBottomNav(index: _i, onTap: (v)=&gt;setState(()=&gt;_i=v)),</span>
+<span class="c">//   );</span>
+<span class="c">// Kesikli üst kenar istersen Border yerine üstte küçük bir DashedLine CustomPaint koy.</span></div>
+    <div class="codeblk"><span class="c">// ============================== widgets/paper_background.dart</span>
+<span class="c">// Kağıt zemin: krem + ince nokta dokusu. Asset gerekmez (CustomPaint).</span>
+import 'package:flutter/material.dart';
+import '../core/sd_theme.dart';
+
+class PaperBackground extends StatelessWidget {
+  final Widget child;
+  const PaperBackground({super.key, required this.child});
+  @override
+  Widget build(BuildContext context) =&gt; CustomPaint(painter: _Dots(), child: child);
+}
+
+class _Dots extends CustomPainter {
+  static const gap = 15.0;
+  @override
+  void paint(Canvas c, Size s) {
+    c.drawColor(Sd.paper, BlendMode.src);
+    final dot = Paint()..color = const Color(0x0E785A32); <span class="c">// rgba(120,90,50,.055)</span>
+    for (double y = 0; y &lt; s.height; y += gap) {
+      for (double x = 0; x &lt; s.width; x += gap) {
+        c.drawCircle(Offset(x, y), 1, dot);
+      }
+    }
+  }
+  @override
+  bool shouldRepaint(_) =&gt; false;
+}
+
+<span class="c">// Hazır iskele: kağıt zemin + şeffaf başlık (Caveat) + sağda opsiyonel aksiyon.</span>
+class PaperScaffold extends StatelessWidget {
+  final String title;
+  final Widget body;
+  final Widget? action;
+  const PaperScaffold({super.key, required this.title, required this.body, this.action});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Sd.paper,
+      body: PaperBackground(
+        child: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 10, 12, 4),
+                child: Row(children: [
+                  Text(title, style: T.screenTitle),
+                  const Spacer(),
+                  if (action != null) action!,
+                ]),
+              ),
+              Expanded(child: body),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}</div>
+    <div class="codeblk"><span class="c">// ============================== widgets/paper_bits.dart</span>
+import 'dart:math' as math;
+import 'package:flutter/material.dart';
+import '../core/sd_theme.dart';
+
+<span class="c">// Hafif eğik kağıt kart. tilt = derece (±0.6–1.8 önerilir).</span>
+class PaperCard extends StatelessWidget {
+  final Widget child;
+  final EdgeInsets padding;
+  final double tilt;
+  const PaperCard({super.key, required this.child, this.padding = const EdgeInsets.all(14), this.tilt = -0.8});
+  @override
+  Widget build(BuildContext context) =&gt; Transform.rotate(
+    angle: tilt * math.pi / 180,
+    child: Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        color: Sd.card,
+        borderRadius: BorderRadius.circular(4),
+        border: Border.all(color: Sd.edge),
+        boxShadow: const [BoxShadow(color: Color(0x2E4A3F35), blurRadius: 18, offset: Offset(0, 8))],
+      ),
+      child: child,
+    ),
+  );
+}
+
+<span class="c">// Washi bant — kartın köşesine Positioned ile koy, hafif dönük.</span>
+class WashiTape extends StatelessWidget {
+  final double width, height, tilt;
+  const WashiTape({super.key, this.width = 56, this.height = 16, this.tilt = -4});
+  @override
+  Widget build(BuildContext context) =&gt; Transform.rotate(
+    angle: tilt * math.pi / 180,
+    child: Container(
+      width: width, height: height,
+      decoration: BoxDecoration(color: Sd.tape, border: Border.all(color: const Color(0x61966E28))),
+    ),
+  );
+}
+
+<span class="c">// Polaroid — beyaz çerçeve, kare foto, altına Caveat başlık, hafif eğik.</span>
+class Polaroid extends StatelessWidget {
+  final Widget photo;
+  final String caption;
+  final double tilt;
+  const Polaroid({super.key, required this.photo, required this.caption, this.tilt = -1.2});
+  @override
+  Widget build(BuildContext context) =&gt; Transform.rotate(
+    angle: tilt * math.pi / 180,
+    child: Container(
+      padding: const EdgeInsets.fromLTRB(7, 7, 7, 0),
+      color: Colors.white,
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        AspectRatio(aspectRatio: 1, child: photo),
+        Padding(padding: const EdgeInsets.symmetric(vertical: 7), child: Text(caption, style: T.note)),
+      ]),
+    ),
+  );
+}
+
+<span class="c">// Tarih damgası — daire içinde gün + ay (Special Elite).</span>
+class DateStamp extends StatelessWidget {
+  final String day, month;
+  const DateStamp({super.key, required this.day, required this.month});
+  @override
+  Widget build(BuildContext context) =&gt; Container(
+    width: 46, height: 46, alignment: Alignment.center,
+    decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Sd.terra, width: 1.5)),
+    child: Column(mainAxisSize: MainAxisSize.min, children: [
+      Text(day,   style: T.stampNum.copyWith(fontSize: 15, height: 1)),
+      Text(month, style: T.label.copyWith(color: Sd.terra, fontSize: 8)),
+    ]),
+  );
+}
+
+<span class="c">// Birincil buton — terracotta + koyu kenar + sert 'ofset' gölge.</span>
+class SdPrimaryButton extends StatelessWidget {
+  final String text; final VoidCallback? onTap;
+  const SdPrimaryButton(this.text, {super.key, this.onTap});
+  @override
+  Widget build(BuildContext context) =&gt; DecoratedBox(
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(7),
+      boxShadow: const [BoxShadow(color: Color(0x598A3325), offset: Offset(2, 2), blurRadius: 0)],
+    ),
+    child: ElevatedButton(
+      onPressed: onTap,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Sd.terra, foregroundColor: Sd.cream,
+        side: const BorderSide(color: Sd.terraDeep, width: 1.5),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
+        elevation: 0, textStyle: T.body,
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+      ),
+      child: Text(text),
+    ),
+  );
+}
+
+<span class="c">// İkincil / vazgeç — çerçeveli, kağıt üstü.</span>
+class SdGhostButton extends StatelessWidget {
+  final String text; final VoidCallback? onTap;
+  const SdGhostButton(this.text, {super.key, this.onTap});
+  @override
+  Widget build(BuildContext context) =&gt; OutlinedButton(
+    onPressed: onTap,
+    style: OutlinedButton.styleFrom(
+      foregroundColor: Sd.ink2, side: const BorderSide(color: Sd.line2),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
+      textStyle: T.body, padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+    ),
+    child: Text(text),
+  );
+}</div>
+    <div class="codeblk"><span class="c">// ============================== widgets/sd_dialog.dart</span>
+<span class="c">// Bantlı kağıt diyalog + açma yardımcısı.</span>
+import 'package:flutter/material.dart';
+import '../core/sd_theme.dart';
+import 'paper_bits.dart';
+
+class SdDialog extends StatelessWidget {
+  final String title;
+  final Widget child;
+  final List&lt;Widget&gt; actions;
+  const SdDialog({super.key, required this.title, required this.child, this.actions = const []});
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(28),
+        child: Material(
+          color: Colors.transparent,
+          child: Stack(clipBehavior: Clip.none, children: [
+            Container(
+              padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
+              decoration: BoxDecoration(
+                color: Sd.card,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: Sd.edge),
+                boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 30, offset: Offset(0, 14))],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: T.dialogTitle),
+                  const SizedBox(height: 10),
+                  child,
+                  if (actions.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                      for (final a in actions) Padding(padding: const EdgeInsets.only(left: 10), child: a),
+                    ]),
+                  ],
+                ],
+              ),
+            ),
+            Positioned(top: -8, left: 26, child: const WashiTape(width: 70, height: 18, tilt: -5)),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+Future&lt;R?&gt; showSdDialog&lt;R&gt;(BuildContext context, Widget dialog) =&gt; showGeneralDialog&lt;R&gt;(
+  context: context,
+  barrierDismissible: true,
+  barrierLabel: 'kapat',
+  barrierColor: const Color(0x66000000),
+  pageBuilder: (_, __, ___) =&gt; dialog,
+);</div>
+    <div class="codeblk"><span class="c">// ============================== widgets/sd_inputs.dart</span>
+import 'package:flutter/material.dart';
+import '../core/sd_theme.dart';
+
+<span class="c">// 10 yıldızlı seçici (iki sıra × beş). Puan 1–10.</span>
+class StarSelector extends StatelessWidget {
+  final int value;
+  final ValueChanged&lt;int&gt; onChanged;
+  const StarSelector({super.key, required this.value, required this.onChanged});
+  @override
+  Widget build(BuildContext context) =&gt; SizedBox(
+    width: 150, <span class="c">// 5 yıldız / sıra</span>
+    child: Wrap(spacing: 2, runSpacing: 2, children: [
+      for (int i = 1; i &lt;= 10; i++)
+        GestureDetector(
+          onTap: () =&gt; onChanged(i),
+          child: Icon(
+            i &lt;= value ? Icons.star_rounded : Icons.star_outline_rounded,
+            color: i &lt;= value ? Sd.terra : Sd.line2, size: 26,
+          ),
+        ),
+    ]),
+  );
+}
+
+<span class="c">// Segment (gelecek / geçmiş). Aktif = dolu terracotta, ayraç hissi.</span>
+class SegmentTabs extends StatelessWidget {
+  final List&lt;String&gt; tabs;
+  final int index;
+  final ValueChanged&lt;int&gt; onChanged;
+  const SegmentTabs({super.key, required this.tabs, required this.index, required this.onChanged});
+  @override
+  Widget build(BuildContext context) =&gt; Container(
+    padding: const EdgeInsets.all(4),
+    decoration: BoxDecoration(
+      color: Sd.kraft, borderRadius: BorderRadius.circular(8), border: Border.all(color: Sd.line2),
+    ),
+    child: Row(children: [
+      for (int i = 0; i &lt; tabs.length; i++)
+        Expanded(child: GestureDetector(
+          onTap: () =&gt; onChanged(i),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 7),
+            alignment: Alignment.center,
+            decoration: i == index
+              ? BoxDecoration(
+                  color: Sd.terra, borderRadius: BorderRadius.circular(6),
+                  boxShadow: const [BoxShadow(color: Color(0x668A3325), offset: Offset(1, 1), blurRadius: 0)],
+                )
+              : null,
+            child: Text(tabs[i], style: T.body.copyWith(color: i == index ? Sd.cream : Sd.ink2)),
+          ),
+        )),
+    ]),
+  );
+}
+
+<span class="c">// Boş durum — kalp + sıcak metin.</span>
+class SdEmptyState extends StatelessWidget {
+  final String title, subtitle;
+  const SdEmptyState({super.key, required this.title, required this.subtitle});
+  @override
+  Widget build(BuildContext context) =&gt; Center(
+    child: Column(mainAxisSize: MainAxisSize.min, children: [
+      const Icon(Icons.favorite_border_rounded, color: Sd.ink3, size: 40),
+      const SizedBox(height: 10),
+      Text(title, style: T.cardTitle.copyWith(color: Sd.ink2)),
+      const SizedBox(height: 4),
+      Text(subtitle, style: T.hint),
+    ]),
+  );
+}</div>
+
+<div class="codeblk"><span class="c">// ============================== widgets/sd_splash.dart</span>
+<span class="c">// AÇILIŞ EKRANI. Açık kağıt kapak + kesikli dikiş çerçevesi + daire (mühür)</span>
+<span class="c">// içinde outline kalp + altında özel söz. Uygulama adı / logo YOK.</span>
+import 'package:flutter/material.dart';
+import '../core/sd_theme.dart';
+import 'paper_background.dart';
+
+class SdSplash extends StatelessWidget {
+  const SdSplash({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Sd.paper,
+      body: PaperBackground(
+        child: Stack(children: [
+          <span class="c">// kesikli dikiş çerçevesi (kesikli için DashedBorder/CustomPaint; düz de olur)</span>
+          Positioned.fill(child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: DecoratedBox(decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: Sd.terra.withOpacity(.42)),
+            )),
+          )),
+          Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+            <span class="c">// daire mühür + içi boş kalp</span>
+            Container(
+              width: 104, height: 104, alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: Sd.terra, width: 1.6),
+              ),
+              child: const Icon(Icons.favorite_border_rounded, color: Sd.terra, size: 50),
+            ),
+            const SizedBox(height: 24),
+            Text('sen hep benimlesin',
+              textAlign: TextAlign.center,
+              style: T.screenTitle.copyWith(fontSize: 34)),
+          ])),
+        ]),
+      ),
+    );
+  }
+}
+
+<span class="c">// main.dart: açılışta SdSplash, ~1.5 sn sonra RootScreen'e geç:</span>
+<span class="c">//   home: const SdSplash(),</span>
+<span class="c">//   // SdSplash içinde: Future.delayed(const Duration(milliseconds:1500), ()=&gt;</span>
+<span class="c">//   //   Navigator.pushReplacement(context, MaterialPageRoute(builder:(_)=&gt;const RootScreen())));</span></div>
+
+    <div class="subhead">D · Ekran ekran uyarlama</div>
+    <div class="card2">
+      <div style="font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Dosya → yapılacak</div>
+      <div class="map">
+      <div class="maprow"><div class="fn">lib/main.dart · widgets/sd_splash.dart</div><div class="do"><b>SdSplash</b>: açık kağıt kapak + kesikli çerçeve + daire içinde outline kalp + <b>"sen hep benimlesin"</b>. Açılışta gösterilir, kısa süre sonra RootScreen'e geçer. Uygulama adı / logo yok.</div></div>
+      <div class="maprow"><div class="fn">lib/screens/root_screen.dart</div><div class="do"><b>BottomNavigationBar → SdBottomNav.</b> Gövdeyi <b>IndexedStack</b> ile sar, varsayılan <b>index 1</b> (Günün Akışı). Üç sekme sırası: Puanlar · Günün Akışı · Listelerimiz.</div></div>
+      <div class="maprow"><div class="fn">lib/screens/daily_flow_screen.dart</div><div class="do"><b>PaperScaffold("Günün Akışı")</b>. Aynı Column: DailyPhoto, sonra Row(DailyWord · DailyMusic), Row(BookClub · Date), en altta ManifestoSection. Kartlar arası nefes payı bırak; kartları hafif eğ.</div></div>
+      <div class="maprow"><div class="fn">lib/widgets/daily_photo.dart</div><div class="do">İki panel <b>Polaroid</b>'e dönsün (sol <b>emin</b> mavi tuş, sağ <b>esma</b> gül tuş). Tam ekran görüntüleyici (blur + Hero + pinch) AYNEN kalır; sadece alt butonlar SdPrimaryButton / SdGhostButton olur.</div></div>
+      <div class="maprow"><div class="fn">lib/widgets/daily_word.dart · daily_music.dart · book_club.dart</div><div class="do">Her biri <b>PaperCard</b>: başlık Caveat, gövde Patrick Hand. Müzik için kaset ikonu motifi. Bugün/geçmiş <b>diyalogları → SdDialog</b>.</div></div>
+      <div class="maprow"><div class="fn">lib/widgets/date.dart</div><div class="do">"hatıra defterimiz" bir <b>PaperCard</b>. DatesDialog → <b>SdDialog</b> + liste satırları; her hatıranın yanında <b>DateStamp</b> (gün/ay damgası). Ekle formu da SdDialog.</div></div>
+      <div class="maprow"><div class="fn">lib/widgets/manifesto.dart</div><div class="do"><b>Washi bantlı</b> "manifesto 101" bağlantısı. Tam ekran görünüm kağıt zemin + Caveat metin; kapat butonu ghost.</div></div>
+      <div class="maprow"><div class="fn">lib/screens/rating_screen.dart</div><div class="do">Kutular <b>PaperCard</b> ızgarası — <b>kutuda puan YOK</b>, yalnızca kayıt sayısı (count). Kutu detayında _placeCard PaperCard, _placeThumb mini polaroid; <b>ortalama sadece item'da</b> washi .avg etiketi. RatePlaceDialog → SdDialog + <b>StarSelector</b> + foto ekleme. NewTopic/NewPlace → SdDialog.</div></div>
+      <div class="maprow"><div class="fn">lib/screens/things_screen.dart</div><div class="do">Liste kartları <b>PaperCard</b> + kapak foto. Detayda <b>SegmentTabs</b>(gelecek/geçmiş). <b>Geçmiş satırları .visited</b>: üstü çizili DEĞİL — dolu kalp madde imi + washi tarih, tam renkli. Diyaloglar SdDialog.</div></div>
+      <div class="maprow"><div class="fn">Genel (tüm ekranlar)</div><div class="do">Boş durumlar <b>SdEmptyState</b> (sıcak, çoğul dil). Silme onayı SdDialog — "Sil" = err kırmızı metin buton. Snackbar krem zemin/terra. Yüklenme: terra renkli spinner.</div></div>
+      </div>
+    </div>
+
+    <div class="card2" style="margin-top:16px">
+      <div style="font-family:'Special Elite',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Özet</div>
+      <div style="color:var(--mut);font-size:14px;line-height:1.75">Sıra: <b style="color:var(--ink)">A</b>'yı Claude Code'a yapıştır → <b style="color:var(--ink)">B</b> ile paketleri/fontları kur → <b style="color:var(--ink)">C</b>'deki widget'ları ekle → <b style="color:var(--ink)">D</b>'deki plana göre ekranları tek tek giydir. Her adımda bu dosyadaki görselle karşılaştır. Takıldığın yerde bana söyle; istersen ekranları senin için doğrudan koda ben de dökebilirim.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div><b>zimbom</b> · Sevgi Defteri tasarım sistemi · esma &amp; emin için</div>
+  <div style="margin-top:12px;opacity:.7">Tasarım tamam — tüm ekranlar, diyaloglar, navbar ve splash bu dosyada. Hazır olduğunda Flutter'a birlikte geçebiliriz.</div>
+</footer>
+
+<script>
+const SB=`<div class="island"></div><div class="sb"><span class="t">22:47</span><span class="i">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 16h3v4H2zM7 12h3v8H7zM12 8h3v12h-3zM17 4h3v16h-3z"/></svg>
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4C7 4 3 7 1 10l11 11 11-11c-2-3-6-6-11-6z"/></svg>
+<svg viewBox="0 0 26 24" fill="none"><rect x="1" y="7" width="20" height="10" rx="2.4" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="9" width="14" height="6" rx="1.2" fill="currentColor"/><rect x="22" y="10" width="2" height="4" rx="1" fill="currentColor"/></svg>
+</span></div>`;
+const IC={
+ star:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.4l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>`,
+ heart:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.6S3.6 15.3 3.6 9.3c0-2.6 2-4.4 4.4-4.4 1.7 0 3 .9 4 2.3 1-1.4 2.3-2.3 4-2.3 2.4 0 4.4 1.8 4.4 4.4 0 6-8.4 11.3-8.4 11.3z"/></svg>`,
+ book:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 016 4h5v15H6a2 2 0 00-2 1.2z"/><path d="M20 5.5A2 2 0 0018 4h-5v15h5a2 2 0 012 1.2z"/></svg>`
+};
+const ICF={star:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.4l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>`,heart:IC.heart,book:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5.5A2 2 0 016 4h5v15H6a2 2 0 00-2 1.2z"/><path d="M20 5.5A2 2 0 0018 4h-5v15h5a2 2 0 012 1.2z"/></svg>`};
+const ICO={star:IC.star,book:IC.book,heart:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.6S3.6 15.3 3.6 9.3c0-2.6 2-4.4 4.4-4.4 1.7 0 3 .9 4 2.3 1-1.4 2.3-2.3 4-2.3 2.4 0 4.4 1.8 4.4 4.4 0 6-8.4 11.3-8.4 11.3z"/></svg>`};
+function nav(active){const it=(k,l,on)=>`<div class="it ${on?'on':''}">${(on?ICF:ICO)[k]}${l}</div>`;return `<div class="nav3">${it('star','Puanlar',active==='rate')}${it('heart','Günün Akışı',active==='home')}${it('book','Listelerimiz',active==='lists')}</div>`;}
+const nI={star:`<i>${IC.star}</i>`,heart:`<i>${IC.heart}</i>`,book:`<i>${IC.book}</i>`};
+function nvItems(tab){return `<div class="it">${nI.star}<span class="lbl">Puanlar</span></div><div class="it on">${tab?'<span class="tab"></span>':''}${nI.heart}<span class="lbl">Günün Akışı</span></div><div class="it">${nI.book}<span class="lbl">Listelerimiz</span></div>`;}
+const NAVOPTS={'1':`<div class="nvbar nv1">${nvItems(true)}</div>`,'2':`<div class="nvbar nv2"><div class="pill">${nvItems(false)}</div></div>`,'3':`<div class="nvbar nv3b">${nvItems(false)}</div>`,'4':`<div class="nvbar nv4">${nvItems(false)}</div>`,'5':`<div class="nvbar nv5">${nvItems(false)}</div>`,'6':`<div class="nvbar nv6">${nvItems(false)}</div>`};
+document.querySelectorAll('[data-navopt]').forEach(e=>{e.innerHTML=NAVOPTS[e.getAttribute('data-navopt')];});
+function nvFinal(a){const it=(k,l,on)=>`<div class="it ${on?'on':''}"><i>${(on?ICF:ICO)[k]}</i><span class="lbl">${l}</span></div>`;return `<div class="nvbar nv-final">${it('star','Puanlar',a==='star')}${it('heart','Günün Akışı',a==='heart')}${it('book','Listelerimiz',a==='book')}</div>`;}
+document.querySelectorAll('[data-navfinal]').forEach(e=>{e.innerHTML=nvFinal(e.getAttribute('data-navfinal'));});
+document.querySelectorAll('.scr').forEach(scr=>{
+  if(scr.dataset.sb!==undefined) scr.insertAdjacentHTML('afterbegin',SB);
+  const t=scr.getAttribute('data-tab'); if(t) scr.insertAdjacentHTML('beforeend',nav(t));
+  if(scr.dataset.hi!==undefined) scr.insertAdjacentHTML('beforeend','<div class="hi"></div>');
+});
+</script>
+</body>
+</html>
